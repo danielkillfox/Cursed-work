@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <!-- Мета-информация страницы стиля «Мультяшный» -->
+        <meta charset="UTF-8">
+        <title>U.I.A — Мультяшный стиль</title>
+        <link rel="stylesheet" href="Cartoon_style.css">
+    </head>
+    <body>
+        <!-- Шапка (общая для всех страниц) -->
+        <header class="heder">
+            <div class="NameandSlogan">
+                <h1>Union of Independent Artists</h1>
+                <p>test slogan</p>
+            </div>
+            <div class="Navigation">
+                <a href="main.html">Home</a>
+                <a href="#">Gallery</a>
+                <a href="#">Artists</a>
+                <a href="#">Styles</a>
+                <a href="Shop.html">Каталог</a>
+                <a href="Shop.html#cart">Корзина</a>
+                <a id="authLink" href="login.html">Вход</a>
+            </div>
+        </header>
+        <!-- Основной контент статьи о стиле -->
+        <main>
+            <!-- Карусель карточек (заполняется из script.js) -->
+            <section class="carousel" aria-label="Карусель карточек">
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button class="carousel-btn carousel-btn--prev" id="carouselPrev" type="button" aria-label="Предыдущая карточка">‹</button>
+                <button class="carousel-btn carousel-btn--next" id="carouselNext" type="button" aria-label="Следующая карточка">›</button>
+            </section>
+            <!-- Статья о мультяшном стиле -->
+            <article class="style-article">
+                <h1>Мультяшный стиль</h1>
+                <p>Мультяшный стиль — направление в графике и анимации, где реальность заменяется условным, игривым миром: простые формы, яркие цвета и выразительные персонажи.</p>
+                <h2>Краткое описание</h2>
+                <p>Ему свойственны утрированные пропорции, большая голова и глаза, толстый контур, плоские заливки и округлые формы. Такой язык делает образ понятным с первого взгляда и легко узнаётся в игрушках, комиксах и рекламе.</p>
+                <h2>История</h2>
+                <p>Стиль вырос из карикатуры и ранней мультипликации начала XX века. С развитием кино и телевидения он стал одним из главных способов рассказывать истории для детей и взрослых, а сегодня активно используется в цифровой графике и merch-дизайне.</p>
+                <h2>Известные художники</h2>
+                <ul>
+                    <li>Уолт Дисней — создатель классической мультяшной эстетики.</li>
+                    <li>Чак Джонс — мастер коротких мультфильмов и выразительной линии.</li>
+                    <li>Хаяо Миядзаки — автор тёплых, детализированных миров.</li>
+                </ul>
+            </article>
+        </main>
+        <!-- Подвал (общий для всех страниц) -->
+        <footer class="site-footer">
+            <div class="footer__col">
+                <h4>U.I.A</h4>
+                <p>Галерея независимых художников. Покупка и продажа произведений искусства.</p>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <p>Email: example@mail.com</p>
+                <p>Тел: +7 (000) 000-00-00</p>
+                <p>Адрес: г. Город, ул. Улица, д. 0</p>
+            </div>
+            <div class="footer__col">
+                <h4>Соцсети</h4>
+                <a href="#">VK</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+            <div class="footer__bottom">
+                © 2026 U.I.A. Все права защищены.
+            </div>
+        </footer>
+        <script src="auth.js" defer></script>
+        <script src="script.js" defer></script>
+    </body>
+</html>

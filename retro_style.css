@@ -1,0 +1,429 @@
+/* =========================
+   Базовые стили шапки
+   ========================= */
+
+/* Блок с названием и слоганом (фиксированный размер, прижат к правому краю через flex у header) */
+.NameandSlogan{
+    height: 180px;
+    width: 168px;
+}
+
+html{
+    color:darkblue;
+    background-color: gold;
+}
+
+/* Шапка: колонка, название справа, навигация под ним на всю ширину */
+.heder{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* название остаётся справа */
+    border-bottom: 1px black solid;
+}
+
+/* Навигация: пункты растянуты по ширине */
+.Navigation{
+    width: 100%;
+    display: flex;
+    justify-content: space-around; /* пункты растянуты по ширине */
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px black solid;
+    box-sizing: border-box;
+}
+
+/* Ссылки навигации */
+.Navigation a{
+    text-decoration: none;
+    color: #000;
+    padding: 6px 10px;
+}
+
+.Navigation a:hover{
+    text-decoration: underline;
+}
+
+/* Заголовок первого уровня */
+h1{
+    margin: 0;
+}
+
+/* =========================
+   Карусель карточек
+   ========================= */
+
+/* Контейнер карусели: по центру, место под кнопки по бокам */
+.carousel{
+    position: relative;
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 48px; /* место под кнопки */
+}
+
+/* Лента карточек: горизонтальная прокрутка с привязкой (snap) */
+.carousel-track{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 8px 0;
+    scrollbar-width: thin;
+}
+
+/* Скроллбар для Chrome/Safari */
+.carousel-track::-webkit-scrollbar{
+    height: 8px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb{
+    background: #ccc;
+    border-radius: 4px;
+}
+
+/* Карточка: фиксированная ширина, рамка, скругление */
+.card{
+    flex: 0 0 260px;
+    scroll-snap-align: start;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* Картинка карточки */
+.card img{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Тело карточки: отступы */
+.card__body{
+    padding: 10px 12px;
+}
+
+/* Заголовок карточки */
+.card__title{
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Описание карточки */
+.card__desc{
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Кнопки прокрутки карусели */
+.carousel-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.carousel-btn--prev{ left: 4px; }
+.carousel-btn--next{ right: 4px; }
+
+.carousel-btn:hover{
+    background: #f2f2f2;
+}
+
+/* =========================
+   Подвал (футер)
+   ========================= */
+
+/* Подвал: колонки + нижняя строка с копирайтом */
+.site-footer{
+    margin-top: 40px;
+    padding: 24px 20px 12px;
+    border-top: 1px solid #ddd;
+    background: #fafafa;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+}
+
+/* Колонка подвала */
+.footer__col{
+    flex: 1 1 200px;
+    min-width: 180px;
+}
+
+.footer__col h4{
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.footer__col p{
+    margin: 4px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.footer__col a{
+    display: block;
+    text-decoration: none;
+    color: #000;
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.footer__col a:hover{
+    text-decoration: underline;
+}
+
+/* Нижняя строка подвала */
+.footer__bottom{
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+    margin-top: 8px;
+}
+
+/* =========================
+   Магазин (Shop.html)
+   ========================= */
+
+/* Контейнер магазина */
+.shop{
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.shop h2{
+    margin: 0 0 16px;
+}
+
+/* Фильтр по стилю */
+.shop__filters{
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shop__filters select{
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+}
+
+/* Сетка товаров */
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* Карточка товара */
+.product-card{
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card img{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card__body{
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.product-card__title{
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.product-card__style{
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+}
+
+.product-card__price{
+    margin: 4px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.product-card button{
+    margin-top: auto;
+    padding: 8px 10px;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.product-card button:hover{
+    background: #f2f2f2;
+}
+
+/* =========================
+   Корзина (Shop.html)
+   ========================= */
+
+/* Блок корзины */
+.cart{
+    margin-top: 32px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+/* Строка товара в корзине */
+.cart__item{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart__item:last-child{
+    border-bottom: none;
+}
+
+/* Кнопки количества/удаления */
+.cart__qty button{
+    padding: 2px 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* Итоговая сумма */
+.cart__total{
+    margin: 12px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Кнопка «Очистить корзину» */
+#clearCart{
+    padding: 8px 12px;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+#clearCart:hover{
+    background: #f2f2f2;
+}
+
+/* Кнопка «Купить» */
+#checkoutBtn{
+    padding: 8px 12px;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-left: 8px;
+}
+
+#checkoutBtn:hover{
+    background: #333;
+}
+
+/* =========================
+   Вход / Регистрация (login.html)
+   ========================= */
+
+/* Контейнер форм */
+.auth{
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.auth h2{
+    margin: 24px 0 12px;
+}
+
+/* Поле формы */
+.auth__field{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.auth__field label{
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.auth__field input{
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* Кнопка отправки формы */
+.auth button[type="submit"]{
+    padding: 8px 16px;
+    border: 1px solid #000;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 6px;
+    margin-top: 4px;
+}
+
+.auth button[type="submit"]:hover{
+    background: #333;
+}
+
+/* Сообщение об успехе/ошибке */
+.auth__msg{
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+
+.retro_text{
+    max-width: 960px;       /* как у карусели */
+    margin: 24px auto;      /* центрируем сам блок на странице */
+    padding: 0 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* поперечная ось при column = горизонталь */
+    text-align: center;     /* центрируем текст внутри абзацев */
+}

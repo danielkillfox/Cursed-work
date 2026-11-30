@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <!-- Мета-информация страницы стиля «Абстракционизм» -->
+        <meta charset="UTF-8">
+        <title>U.I.A</title>
+        <link rel="stylesheet" href="Avangard_style.css">
+    </head>
+    <body>
+        <!-- Шапка (общая для всех страниц) -->
+        <header class="heder">
+            <div class="NameandSlogan">
+                <h1>Union of Independent Artists</h1>
+                <p>test slogan</p>
+            </div>
+            <div class="Navigation">
+                <a href="main.html">Home</a>
+                <a href="#">Gallery</a>
+                <a href="#">Artists</a>
+                <a href="#">Styles</a>
+                <a href="Shop.html">Каталог</a>
+                <a href="Shop.html#cart">Карзина</a>
+                <a id="authLink" href="login.html">Вход</a>
+            </div>
+        </header>
+        <!-- Основной контент статьи о стиле -->
+        <main>
+            <!-- Карусель карточек (заполняется из script.js) -->
+            <section class="carousel" aria-label="Карусель карточек">
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button class="carousel-btn carousel-btn--prev" id="carouselPrev" type="button" aria-label="Предыдущая карточка">‹</button>
+                <button class="carousel-btn carousel-btn--next" id="carouselNext" type="button" aria-label="Следующая карточка">›</button>
+            </section>
+            <!-- Заголовок статьи (стиль оформления страницы будет здесь) -->
+            <div>
+                <h1>Исскусво</h1>
+            </div>
+        </main>
+        <!-- Подвал (общий для всех страниц) -->
+        <footer class="site-footer">
+            <div class="footer__col">
+                <h4>U.I.A</h4>
+                <p>Галерея независимых художников. Покупка и продажа произведений искусства.</p>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <p>Email: example@mail.com</p>
+                <p>Тел: +7 (000) 000-00-00</p>
+                <p>Адрес: г. Город, ул. Улица, д. 0</p>
+            </div>
+            <div class="footer__col">
+                <h4>Соцсети</h4>
+                <a href="#">VK</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+            <div class="footer__bottom">
+                © 2026 U.I.A. Все права защищены.
+            </div>
+        </footer>
+        <script src="auth.js" defer></script>
+        <script src="script.js" defer></script>
+    </body>
+</html>
