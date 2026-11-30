@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru">
     <head>
-        <!-- Мета-информация страницы стиля «Абстракционизм» -->
+        <!--
+          head — невидимая служебная часть: кодировка, заголовок вкладки, CSS.
+          meta charset="UTF-8" задаёт кодировку (файл должен быть сохранён в UTF-8),
+          doctype включает современный режим, lang="ru" сообщает язык текста.
+        -->
         <meta charset="UTF-8">
         <title>U.I.A</title>
+        <!-- Свой файл стилей страницы: меняешь Avangard_style.css — меняется вид только здесь -->
         <link rel="stylesheet" href="Avangard_style.css">
     </head>
     <body>
         <!-- Шапка (общая для всех страниц) -->
         <header class="heder">
+            <!-- Классы — «роли» элементов: CSS цепляется к .NameandSlogan, .Navigation и т.д. -->
             <div class="NameandSlogan">
                 <h1>Union of Independent Artists</h1>
                 <p>test slogan</p>
             </div>
+            <!-- Меню на div'е: переделывать в <nav> не будем, чтобы не сломать стили -->
             <div class="Navigation">
                 <a href="main.html">Home</a>
                 <a href="#">Gallery</a>
@@ -20,23 +27,47 @@
                 <a href="#">Styles</a>
                 <a href="Shop.html">Каталог</a>
                 <a href="Shop.html#cart">Карзина</a>
+                <!-- auth.js ищет этот id и меняет текст ссылки на имя вошедшего пользователя -->
                 <a id="authLink" href="login.html">Вход</a>
             </div>
         </header>
-        <!-- Основной контент статьи о стиле -->
+        <!--
+          main — основной контент страницы: карусель и заготовка статьи.
+          Тег main помогает поисковикам и скринридерам отделить главное от шапки/подвала.
+        -->
         <main>
-            <!-- Карусель карточек (заполняется из script.js) -->
+            <!--
+              section — логическая часть страницы; aria-label — её имя для скринридера,
+              так как у карусели нет видимого заголовка.
+            -->
             <section class="carousel" aria-label="Карусель карточек">
+                <!--
+                  Контейнер изначально пуст: script.js добавит карточки через innerHTML.
+                  id — точка входа для JS, class — правила горизонтальной ленты в CSS.
+                -->
                 <div class="carousel-track" id="carouselTrack"></div>
+                <!--
+                  type="button" явно запрещает отправку формы (по умолчанию button = submit).
+                  aria-label даёт подпись невидящим пользователям: внутри только ‹/›.
+                  Декоративные элементы скрывали бы aria-hidden="true"; эти кнопки
+                  рабочие, поэтому их, наоборот, нужно озвучивать.
+                -->
                 <button class="carousel-btn carousel-btn--prev" id="carouselPrev" type="button" aria-label="Предыдущая карточка">‹</button>
                 <button class="carousel-btn carousel-btn--next" id="carouselNext" type="button" aria-label="Следующая карточка">›</button>
             </section>
-            <!-- Заголовок статьи (стиль оформления страницы будет здесь) -->
+            <!--
+              Заголовок статьи (стиль оформления страницы будет здесь).
+              Пока это просто div с h1 — страница-заготовка; имя файла стилей
+              Avangard_style.css сохранено как есть, чтобы не сломать подключение.
+            -->
             <div>
                 <h1>Исскусво</h1>
             </div>
         </main>
-        <!-- Подвал (общий для всех страниц) -->
+        <!--
+          Подвал (общий для всех страниц): классы footer__col / footer__bottom
+          задают колонки и нижнюю строку.
+        -->
         <footer class="site-footer">
             <div class="footer__col">
                 <h4>U.I.A</h4>
@@ -58,6 +89,11 @@
                 © 2026 U.I.A. Все права защищены.
             </div>
         </footer>
+        <!--
+          Оба скрипта с defer: качаются параллельно с разбором страницы,
+          выполняются после построения DOM. Поэтому script.js сразу находит
+          #carouselTrack и не ждёт DOMContentLoaded; auth.js идёт первым.
+        -->
         <script src="auth.js" defer></script>
         <script src="script.js" defer></script>
     </body>

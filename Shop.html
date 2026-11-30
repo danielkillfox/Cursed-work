@@ -1,34 +1,61 @@
 <!DOCTYPE html>
 <html lang="ru">
     <head>
-        <!-- Мета-информация страницы магазина -->
+        <!--
+          head хранит служебную информацию, а не видимый контент:
+          кодировку, заголовок вкладки и подключение CSS.
+          meta charset = UTF-8: файл сохранён в UTF-8, поэтому кириллица
+          отображается правильно. doctype выше задаёт современный режим,
+          lang="ru" — язык для браузера и скринридера.
+        -->
         <meta charset="UTF-8">
         <title>U.I.A — Магазин</title>
+        <!-- Один общий style.css для main/shop/login: меняешь правила здесь — обновляются все три страницы -->
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
+        <!--
+          Шапка и подвал повторяются на страницах — это нормально для
+          статического сайта без сервера: блоки просто копируются.
+          Позже их можно вынести в общий шаблон, но сейчас важнее ясная разметка.
+        -->
         <!-- Шапка (как на главной) -->
         <header class="heder">
             <div class="NameandSlogan">
                 <h1>Union of Independent Artists</h1>
                 <p>test slogan</p>
             </div>
+            <!--
+              Классы — «роли» элементов для CSS (.Navigation a и др.) и JS.
+              Внутри обычные ссылки; #cart в конце адреса — якорь: браузер
+              прокрутит страницу к элементу с id="cart" ниже.
+            -->
             <div class="Navigation">
                 <a href="main.html">Home</a>
                 <a href="#">Gallery</a>
                 <a href="#">Artists</a>
                 <a href="#">Styles</a>
                 <a href="Shop.html">Каталог</a>
+                <!--
+                  span с id вместо просто числа: shop.js меняет только текст
+                  счётчика (cartCount.textContent), не перерисовывая всю ссылку.
+                -->
                 <a href="#cart">Корзина (<span id="cartCount">0</span>)</a>
+                <!-- auth.js находит этот id и подставляет имя вошедшего пользователя -->
                 <a id="authLink" href="login.html">Вход</a>
             </div>
         </header>
         <main>
-            <!-- Раздел магазина: фильтр + сетка товаров + корзина -->
+            <!-- section объединяет всё, что относится к магазину -->
             <section class="shop">
                 <h2>Каталог товаров</h2>
 
-                <!-- Фильтр по стилю (список заполняется из shop.js) -->
+                <!--
+                  label for="styleFilter" связывает подпись со списком:
+                  клик по слову «Стиль» переводит фокус на select, а скринридер
+                  озвучивает имя поля. value="all" означает «показать все»;
+                  остальные option добавит shop.js из массива товаров.
+                -->
                 <div class="shop__filters">
                     <label for="styleFilter">Стиль:</label>
                     <select id="styleFilter">
@@ -36,22 +63,36 @@
                     </select>
                 </div>
 
-                <!-- Сетка карточек товаров (рендер из shop.js) -->
+                <!--
+                  Сетка товаров пустая в HTML: shop.js вставляет карточки через
+                  innerHTML. id нужен скрипту, class — CSS (display: grid).
+                -->
                 <div class="product-grid" id="productGrid"></div>
 
-                <!-- Корзина: товары, сумма, кнопки -->
+                <!--
+                  У корзины id="cart" — на него ведёт ссылка в меню.
+                  Внутренние пустые div/span — точки, куда JS вставляет данные.
+                  Кнопки type="button" не отправляют форму: их задача — вызвать
+                  обработчики из shop.js, а не перезагружать страницу.
+                -->
                 <section class="cart" id="cart">
                     <h2>Корзина</h2>
+                    <!-- Сюда shop.js выводит список покупок -->
                     <div id="cartItems"></div>
+                    <!-- Сюда — посчитанную сумму -->
                     <div class="cart__total">
                         Итого: <span id="cartTotal">0</span> ₽
                     </div>
+                    <!-- type="button" = «не submit»: форма здесь не нужна -->
                     <button id="clearCart" type="button">Очистить корзину</button>
                     <button id="checkoutBtn" type="button">Купить</button>
                 </section>
             </section>
         </main>
-        <!-- Подвал (как на главной) -->
+        <!--
+          Подвал (как на главной): классы footer__col и footer__bottom
+          задают колонки и нижнюю строку с копирайтом.
+        -->
         <footer class="site-footer">
             <div class="footer__col">
                 <h4>U.I.A</h4>
@@ -73,7 +114,12 @@
                 © 2026 U.I.A. Все права защищены.
             </div>
         </footer>
-        <!-- Скрипт магазина (товары и корзина в shop.js) -->
+        <!--
+          defer: оба файла скачиваются параллельно с разбором HTML, а выполняются
+          после построения DOM. Поэтому shop.js сразу находит #productGrid и #cart
+          и не ждёт DOMContentLoaded. auth.js идёт первым: его requireAuth()
+          понадобится кнопке «Купить».
+        -->
         <script src="auth.js" defer></script>
         <script src="shop.js" defer></script>
     </body>

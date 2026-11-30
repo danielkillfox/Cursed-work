@@ -1,27 +1,41 @@
 /* =========================
+   Общий базовый файл: main.html, Shop.html, login.html.
+   Страницы Abstract.html и retro.html подключают свои CSS-файлы,
+   поэтому общие правила меняй здесь, а палитру и детали — там.
+   ========================= */
+
+/* =========================
    Базовые стили шапки
    ========================= */
 
-/* Блок с названием и слоганом (фиксированный размер, прижат к правому краю через flex у header) */
+/* Название и слоган: фиксированный блок. К правому краю его прижмёт
+   flex-родитель header (align-items: flex-end ниже), не этот блок сам. */
 .NameandSlogan{
     height: 180px;
     width: 168px;
 }
 
-/* Шапка: колонка, название справа, навигация под ним на всю ширину */
+/* Шапка — flex-контейнер. Главная ось всегда идёт вдоль flex-direction:
+   здесь column, значит сверху вниз; поперечная ось — слева направо.
+   justify-content двигал бы дети по вертикали, align-items — по горизонтали.
+   Поэтому именно align-items: flex-end прижимает название к правому краю. */
 header{
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* название остаётся справа */
+    align-items: flex-end; /* поперечная ось: название справа */
     border-bottom: 1px black solid;
 }
 
-/* Навигация: пункты растянуты по ширине */
+/* Навигация — уже строка (flex-direction по умолчанию = row):
+   главная ось горизонтальная, поэтому justify-content раскладывает ссылки
+   по ширине, а align-items: center выравнивает их по высоте строки.
+   box-sizing: border-box включает padding и границу в width: 100% —
+   иначе блок стал бы шире окна и появился бы боковой скролл. */
 .Navigation{
     width: 100%;
     display: flex;
-    justify-content: space-around; /* пункты растянуты по ширине */
-    align-items: center;
+    justify-content: space-around; /* главная ось: ссылки по ширине */
+    align-items: center;           /* поперечная ось: по центру по высоте */
     gap: 8px;
     padding: 10px 0;
     border-top: 1px black solid;
@@ -35,11 +49,15 @@ header{
     padding: 6px 10px;
 }
 
+/* :hover — псевдокласс: правила работают, только пока курсор над ссылкой.
+   Так дают обратную связь без JavaScript. */
 .Navigation a:hover{
     text-decoration: underline;
 }
 
-/* Заголовок первого уровня */
+/* h1 — обычный блок, а не flex-контейнер. justify-content не выровняет
+   текст внутри него: это свойство работает только с детьми flex/grid.
+   Для центрации текста внутри блока нужен text-align (см. .footer__bottom). */
 h1{
     margin: 0;
 }
@@ -48,7 +66,11 @@ h1{
    Карусель карточек
    ========================= */
 
-/* Контейнер карусели: по центру, место под кнопки по бокам */
+/* position: relative сам блок не сдвигает, но задаёт точку отсчёта
+   для дочерних кнопок с position: absolute.
+   margin: 24px auto центрирует карусель: auto слева и справа делят
+   свободное место поровну. padding: 0 48px оставляет полосы под кнопки,
+   чтобы они не перекрывали карточки. */
 .carousel{
     position: relative;
     max-width: 960px;
@@ -56,7 +78,11 @@ h1{
     padding: 0 48px; /* место под кнопки */
 }
 
-/* Лента карточек: горизонтальная прокрутка с привязкой (snap) */
+/* display: flex ставит карточки в ряд; overflow-x: auto включает
+   горизонтальную прокрутку, когда ряд не помещается.
+   scroll-snap-type: x mandatory «примагничивает» остановку к началу
+   ближайшей карточки (у неё scroll-snap-align: start), а scroll-behavior
+   делает прокрутку плавной; в script.js кнопки тоже передают behavior: smooth. */
 .carousel-track{
     display: flex;
     gap: 16px;
@@ -67,7 +93,8 @@ h1{
     scrollbar-width: thin;
 }
 
-/* Скроллбар для Chrome/Safari */
+/* ::-webkit-scrollbar — оформление полосы в Chrome/Safari;
+   scrollbar-width выше — её аналог для Firefox. */
 .carousel-track::-webkit-scrollbar{
     height: 8px;
 }
@@ -77,7 +104,10 @@ h1{
     border-radius: 4px;
 }
 
-/* Карточка: фиксированная ширина, рамка, скругление */
+/* flex: 0 0 260px = не расти, не сжиматься, ширина 260px: карточки
+   сохраняют размер, а лента прокручивается. scroll-snap-align: start
+   задаёт точку привязки для snap. overflow: hidden срезает всё вышедшее
+   за скруглённую рамку — в том числе углы картинки. */
 .card{
     flex: 0 0 260px;
     scroll-snap-align: start;
@@ -87,7 +117,9 @@ h1{
     background: #fff;
 }
 
-/* Картинка карточки */
+/* object-fit: cover заполняет заданную область, обрезая лишнее по краям,
+   но сохраняя пропорции — вместо растягивания картинки.
+   display: block убирает строчный зазор под изображением. */
 .card img{
     width: 100%;
     height: 160px;
@@ -114,7 +146,10 @@ h1{
     color: #555;
 }
 
-/* Кнопки прокрутки карусели */
+/* Кнопки выведены из обычного потока (absolute), поэтому не толкают
+   карточки. Координаты считаются от .carousel: top: 50% ставит верх кнопки
+   на середину, а transform: translateY(-50%) поднимает её на половину
+   собственной высоты — итого кнопка ровно по центру по вертикали. */
 .carousel-btn{
     position: absolute;
     top: 50%;
@@ -129,9 +164,11 @@ h1{
     line-height: 1;
 }
 
+/* left/right привязывают кнопки к краям карусели. */
 .carousel-btn--prev{ left: 4px; }
 .carousel-btn--next{ right: 4px; }
 
+/* :hover подсвечивает кнопку при наведении — подсказка, что она активна. */
 .carousel-btn:hover{
     background: #f2f2f2;
 }
@@ -140,7 +177,10 @@ h1{
    Подвал (футер)
    ========================= */
 
-/* Подвал: колонки + нижняя строка с копирайтом */
+/* Подвал — flex со строковой главной осью: justify-content: space-between
+   раздвигает колонки по краям. flex-wrap: wrap разрешает перенести их
+   на следующую строку на узком экране, а width: 100% у .footer__bottom
+   заставляет копирайт занять всю новую строку. */
 .site-footer{
     margin-top: 40px;
     padding: 24px 20px 12px;
@@ -152,7 +192,8 @@ h1{
     justify-content: space-between;
 }
 
-/* Колонка подвала */
+/* flex: 1 1 200px — расти и сжиматься, начальный размер 200px.
+   Благодаря этому колонки делят свободное место поровну. */
 .footer__col{
     flex: 1 1 200px;
     min-width: 180px;
@@ -181,7 +222,10 @@ h1{
     text-decoration: underline;
 }
 
-/* Нижняя строка подвала */
+/* Это обычный блок, а не flex: text-align: center центрирует текст
+   внутри строки. align-items здесь не сработал бы — у блока нет
+   поперечной оси flex. Разница: text-align двигает содержимое текста,
+   align-items двигает целые дочерние элементы внутри flex/grid. */
 .footer__bottom{
     width: 100%;
     text-align: center;
@@ -196,7 +240,8 @@ h1{
    Магазин (Shop.html)
    ========================= */
 
-/* Контейнер магазина */
+/* Тот же приём центрирования, что у карусели: max-width ограничивает
+   ширину, а margin: 24px auto делит оставшиеся поля поровну. */
 .shop{
     max-width: 960px;
     margin: 24px auto;
@@ -207,7 +252,8 @@ h1{
     margin: 0 0 16px;
 }
 
-/* Фильтр по стилю */
+/* Главная ось здесь горизонтальная (row по умолчанию), поэтому
+   align-items: center выравнивает подпись и select по высоте строки. */
 .shop__filters{
     margin-bottom: 16px;
     display: flex;
@@ -222,14 +268,17 @@ h1{
     background: #fff;
 }
 
-/* Сетка товаров */
+/* grid сам считает количество колонок: auto-fill добавляет столько
+   столбцов по 220px+, сколько влезло, 1fr распределяет остаток.
+   Медиазапросы для этого не нужны. */
 .product-grid{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
 }
 
-/* Карточка товара */
+/* Карточка — flex-колонка (главная ось сверху вниз). overflow: hidden
+   прячет углы картинки за скруглённой рамкой, как у карточек карусели. */
 .product-card{
     border: 1px solid #ddd;
     border-radius: 10px;
@@ -239,6 +288,8 @@ h1{
     flex-direction: column;
 }
 
+/* object-fit: cover обрезает фото по краям, сохраняя пропорции,
+   чтобы оно ровно заполнило 160px высоты без растяжения. */
 .product-card img{
     width: 100%;
     height: 160px;
@@ -246,6 +297,9 @@ h1{
     display: block;
 }
 
+/* flex: 1 заставляет тело занять всё свободное место по главной оси
+   (по вертикали), а margin-top: auto у кнопки прижимает кнопку к низу —
+   карточки разной высоты выглядят аккуратно. */
 .product-card__body{
     padding: 10px 12px;
     display: flex;
@@ -272,6 +326,7 @@ h1{
     font-weight: 600;
 }
 
+/* margin-top: auto «съедает» лишнее пространство над кнопкой. */
 .product-card button{
     margin-top: auto;
     padding: 8px 10px;
@@ -360,7 +415,8 @@ h1{
    Вход / Регистрация (login.html)
    ========================= */
 
-/* Контейнер форм */
+/* Узкая форма: max-width задаёт предел, а margin: 24px auto центрирует
+   её по горизонтали (левый и правый auto равны). */
 .auth{
     max-width: 420px;
     margin: 24px auto;
@@ -371,7 +427,8 @@ h1{
     margin: 24px 0 12px;
 }
 
-/* Поле формы */
+/* Поле — flex-колонка: главная ось вертикальная, поэтому метка
+   оказывается над input без дополнительных обёрток и float. */
 .auth__field{
     display: flex;
     flex-direction: column;
@@ -390,7 +447,9 @@ h1{
     font-size: 14px;
 }
 
-/* Кнопка отправки формы */
+/* button[type="submit"] — селектор по атрибуту: коснётся только кнопки
+   отправки, а не всех кнопок формы. :hover слегка меняет цвет —
+   отклик на наведение без JavaScript. */
 .auth button[type="submit"]{
     padding: 8px 16px;
     border: 1px solid #000;

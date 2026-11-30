@@ -2,6 +2,11 @@
    Палитра авангарда
    ========================= */
 
+/* :root — это корневой элемент (<html>). Переменные вида --av-red
+   объявлены один раз здесь и доступны всему файлу. var(--av-red)
+   подставляет их значение на месте: изменишь число в :root — обновятся
+   все места, где использована переменная, без поиска по файлу.
+   Отсюда и вся палитра страницы Abstract.html. */
 :root{
     --av-bg:     #F5F2EA;  /* тёплый «бумажный» белый */
     --av-ink:    #111111;  /* почти чёрный — основной текст и линии */
@@ -11,6 +16,8 @@
     --av-line:   #D8D2C4;  /* тонкие линии */
 }
 
+/* html задаёт цвета по умолчанию для всей страницы:
+   наследники подхватят их, если не зададут свои. */
 html{
     color: var(--av-ink);
     background-color: var(--av-bg);
@@ -20,27 +27,34 @@ html{
    Базовые стили шапки
    ========================= */
 
-/* Блок с названием и слоганом (фиксированный размер, прижат к правому краю через flex у header) */
+/* Название и слоган: фиксированный блок; к правому краю его прижмёт
+   flex-родитель header через align-items: flex-end. */
 .NameandSlogan{
     height: 180px;
     width: 168px;
 }
 
-/* Шапка: колонка, название справа, навигация под ним на всю ширину */
+/* Шапка — flex-колонка. Главная ось идёт вдоль flex-direction (column,
+   то есть сверху вниз), поперечная — слева направо. justify-content
+   работал бы по вертикали, align-items — по горизонтали, поэтому
+   название прижимается направо именно через align-items. */
 header{
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* название остаётся справа */
+    align-items: flex-end; /* поперечная ось: название справа */
     border-top: 8px solid var(--av-red); /* красная полоса — типичный приём авангарда */
     border-bottom: 3px var(--av-ink) solid;
 }
 
-/* Навигация: пункты растянуты по ширине */
+/* Навигация — строка (row по умолчанию): главная ось горизонтальная,
+   поэтому justify-content раскладывает ссылки по ширине, а align-items
+   центрирует их по высоте. box-sizing: border-box включает padding
+   и границу в width: 100% — блок не вылезет за экран. */
 .Navigation{
     width: 100%;
     display: flex;
-    justify-content: space-around; /* пункты растянуты по ширине */
-    align-items: center;
+    justify-content: space-around; /* главная ось: ссылки по ширине */
+    align-items: center;           /* поперечная ось: по центру по высоте */
     gap: 8px;
     padding: 10px 0;
     border-top: 3px var(--av-ink) solid;
@@ -54,12 +68,15 @@ header{
     padding: 6px 10px;
 }
 
+/* :hover — псевдокласс наведения: цвет меняется, только пока курсор
+   над ссылкой. Обратная связь без JavaScript. */
 .Navigation a:hover{
     color: var(--av-red);
     text-decoration: underline;
 }
 
-/* Заголовок первого уровня */
+/* h1 — обычный блок, не flex-контейнер: justify-content к его тексту
+   не применяется. Для центрации текста используй text-align. */
 h1{
     margin: 0;
 }
@@ -68,7 +85,9 @@ h1{
    Карусель карточек
    ========================= */
 
-/* Контейнер карусели: по центру, место под кнопки по бокам */
+/* position: relative задаёт координатную точку для кнопок absolute.
+   margin: 24px auto центрирует блок (свободные поля слева и справа
+   равны), padding: 0 48px оставляет место под кнопки по бокам. */
 .carousel{
     position: relative;
     max-width: 960px;
@@ -76,7 +95,10 @@ h1{
     padding: 0 48px; /* место под кнопки */
 }
 
-/* Лента карточек: горизонтальная прокрутка с привязкой (snap) */
+/* display: flex создаёт ряд карточек, overflow-x: auto — прокрутку.
+   scroll-snap-type: x mandatory привязывает остановку к началу карточки
+   (scroll-snap-align: start у .card), scroll-behavior: smooth делает
+   прокрутку плавной, в том числе при вызове из JavaScript. */
 .carousel-track{
     display: flex;
     gap: 16px;
@@ -87,7 +109,8 @@ h1{
     scrollbar-width: thin;
 }
 
-/* Скроллбар для Chrome/Safari */
+/* ::-webkit-scrollbar оформляется в Chrome/Safari; для Firefox —
+   scrollbar-width: thin выше. Полоса тоже окрашена в цвет палитры. */
 .carousel-track::-webkit-scrollbar{
     height: 8px;
 }
@@ -97,7 +120,9 @@ h1{
     border-radius: 0;
 }
 
-/* Карточка: фиксированная ширина, жёсткая рамка без скруглений */
+/* flex: 0 0 260px фиксирует ширину карточки (не расти, не сжиматься).
+   overflow: hidden обрезает содержимое по рамке — важно при жёстких
+   углах и для аккуратных краёв картинки. */
 .card{
     flex: 0 0 260px;
     scroll-snap-align: start;
@@ -107,11 +132,14 @@ h1{
     background: #fff;
 }
 
+/* :hover меняет цвет рамки при наведении: карточка «отзывается».
+   Один акцент из :root — вся палитра остаётся согласованной. */
 .card:hover{
     border-color: var(--av-red);
 }
 
-/* Картинка карточки */
+/* object-fit: cover заполняет область 100% × 160px, обрезая лишнее
+   по краям и сохраняя пропорции; display: block убирает строчный зазор. */
 .card img{
     width: 100%;
     height: 160px;
@@ -138,7 +166,9 @@ h1{
     color: var(--av-ink);
 }
 
-/* Кнопки прокрутки карусели */
+/* Кнопки выведены из потока через absolute; их координаты считаются
+   от .carousel (position: relative). top: 50% + translateY(-50%)
+   — стандартный приём точной вертикальной центрации. */
 .carousel-btn{
     position: absolute;
     top: 50%;
@@ -154,9 +184,11 @@ h1{
     line-height: 1;
 }
 
+/* left/right — расстояние до краёв карусели. */
 .carousel-btn--prev{ left: 4px; }
 .carousel-btn--next{ right: 4px; }
 
+/* :hover заливает кнопку акцентным цветом — видно, что она активна. */
 .carousel-btn:hover{
     background: var(--av-red);
     color: #fff;
@@ -166,7 +198,9 @@ h1{
    Подвал (футер)
    ========================= */
 
-/* Подвал: колонки + нижняя строка с копирайтом */
+/* Подвал — flex по горизонтали: justify-content: space-between
+   раздвигает колонки к краям, flex-wrap: wrap переносит их на узком
+   экране. width: 100% у копирайта заставляет его уйти на новую строку. */
 .site-footer{
     margin-top: 40px;
     padding: 24px 20px 12px;
@@ -178,7 +212,7 @@ h1{
     justify-content: space-between;
 }
 
-/* Колонка подвала */
+/* flex: 1 1 200px — колонки растут и сжимаются, стартуя с 200px. */
 .footer__col{
     flex: 1 1 200px;
     min-width: 180px;
@@ -203,12 +237,15 @@ h1{
     font-size: 14px;
 }
 
+/* :hover подсвечивает ссылку акцентом из :root. */
 .footer__col a:hover{
     color: var(--av-red);
     text-decoration: underline;
 }
 
-/* Нижняя строка подвала */
+/* Обычный блок: text-align: center центрирует текст внутри него.
+   align-items тут не помог — он работает только с детьми flex/grid.
+   text-align двигает содержимое строки, align-items — целые элементы. */
 .footer__bottom{
     width: 100%;
     text-align: center;
@@ -223,19 +260,22 @@ h1{
    Магазин (Shop.html)
    ========================= */
 
-/* Контейнер магазина */
+/* max-width задаёт предел, margin: 24px auto центрирует контейнер:
+   браузер делит свободное место слева и справа поровну. */
 .shop{
     max-width: 960px;
     margin: 24px auto;
     padding: 0 16px;
 }
 
+/* Заголовок раздела — один из акцентов палитры. */
 .shop h2{
     margin: 0 0 16px;
     color: var(--av-red);
 }
 
-/* Фильтр по стилю */
+/* Главная ось горизонтальная, так что align-items: center выравнивает
+   селект и подпись по высоте строки. */
 .shop__filters{
     margin-bottom: 16px;
     display: flex;
@@ -250,14 +290,16 @@ h1{
     background: #fff;
 }
 
-/* Сетка товаров */
+/* auto-fill + minmax: сетка сама выбирает число колонок по ширине окна.
+   Это альтернатива медиазапросам для адаптивности. */
 .product-grid{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
 }
 
-/* Карточка товара */
+/* Карточка — flex-колонка; overflow: hidden прячет всё, что выходит
+   за рамку, включая края изображения. */
 .product-card{
     border: 2px solid var(--av-ink);
     border-radius: 0;
@@ -267,6 +309,8 @@ h1{
     flex-direction: column;
 }
 
+/* object-fit: cover сохраняет пропорции и обрезает лишнее,
+   чтобы картинка заняла всю отведённую область. */
 .product-card img{
     width: 100%;
     height: 160px;
@@ -274,6 +318,8 @@ h1{
     display: block;
 }
 
+/* flex: 1 растягивает тело по вертикали (главной оси колонки),
+   margin-top: auto у кнопки прижимает её к низу карточки. */
 .product-card__body{
     padding: 10px 12px;
     display: flex;
@@ -300,6 +346,7 @@ h1{
     font-weight: 600;
 }
 
+/* margin-top: auto забирает свободное место над кнопкой. */
 .product-card button{
     margin-top: auto;
     padding: 8px 10px;
@@ -309,6 +356,7 @@ h1{
     border-radius: 0;
 }
 
+/* :hover на кнопке использует тот же красный из :root. */
 .product-card button:hover{
     background: var(--av-red);
     color: #fff;
@@ -327,7 +375,9 @@ h1{
     background: var(--av-bg);
 }
 
-/* Строка товара в корзине */
+/* Строка товара: flex-wrap: wrap разрешает перенести части на новую
+   строку, align-items: center выравнивает их по высоте строки.
+   :last-child убирает лишнюю линию под последним товаром. */
 .cart__item{
     display: flex;
     flex-wrap: wrap;
@@ -357,7 +407,7 @@ h1{
     font-weight: 600;
 }
 
-/* Кнопка «Очистить корзину» */
+/* # — селектор по id: стиль относится к одной конкретной кнопке. */
 #clearCart{
     padding: 8px 12px;
     border: 2px solid var(--av-ink);
@@ -366,12 +416,13 @@ h1{
     border-radius: 0;
 }
 
+/* :hover меняет фон только при наведении. */
 #clearCart:hover{
     background: var(--av-red);
     color: #fff;
 }
 
-/* Кнопка «Купить» */
+/* Кнопка «Купить» выделена акцентом: главное действие заметнее. */
 #checkoutBtn{
     padding: 8px 12px;
     border: 2px solid var(--av-ink);
@@ -390,7 +441,7 @@ h1{
    Вход / Регистрация (login.html)
    ========================= */
 
-/* Контейнер форм */
+/* Узкая форма центрируется теми же margin: 24px auto. */
 .auth{
     max-width: 420px;
     margin: 24px auto;
@@ -401,7 +452,7 @@ h1{
     margin: 24px 0 12px;
 }
 
-/* Поле формы */
+/* Поле — flex-колонка: главная ось вертикальная, метка будет над input. */
 .auth__field{
     display: flex;
     flex-direction: column;
@@ -420,7 +471,8 @@ h1{
     font-size: 14px;
 }
 
-/* Кнопка отправки формы */
+/* button[type="submit"] — селектор по атрибуту: только кнопка отправки.
+   :hover даёт видимый отклик при наведении. */
 .auth button[type="submit"]{
     padding: 8px 16px;
     border: 2px solid var(--av-ink);

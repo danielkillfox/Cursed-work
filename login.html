@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="ru">
     <head>
-        <!-- Мета-информация страницы входа/регистрации -->
+        <!--
+          В head нет видимого контента: здесь браузер узнаёт кодировку
+          (meta charset — файл сохраняем в UTF-8), заголовок вкладки
+          и адрес CSS. doctype выше включает современный режим,
+          lang="ru" нужен браузеру и скринридеру для правильного языка.
+        -->
         <meta charset="UTF-8">
         <title>U.I.A — Вход</title>
+        <!-- Общий style.css: шапка, подвал и формы оформлены в одном файле -->
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <!-- Шапка (общая для всех страниц) -->
         <header class="heder">
+            <!-- Классы задают «роль» элементов для CSS и JS; их имена менять нельзя без правки стилей -->
             <div class="NameandSlogan">
                 <h1>Union of Independent Artists</h1>
                 <p>test slogan</p>
             </div>
+            <!-- Меню сделано div'ом ради вёрстки; <nav> здесь не используется, чтобы не ломать CSS -->
             <div class="Navigation">
                 <a href="main.html">Home</a>
                 <a href="#">Gallery</a>
@@ -20,15 +28,27 @@
                 <a href="#">Styles</a>
                 <a href="Shop.html">Каталог</a>
                 <a href="Shop.html#cart">Корзина</a>
+                <!-- id уникален: auth.js меняет эту ссылку на имя пользователя после входа -->
                 <a id="authLink" href="login.html">Вход</a>
             </div>
         </header>
         <main>
-            <!-- Раздел авторизации: форма входа + форма регистрации -->
+            <!--
+              main — главное содержимое страницы, здесь две формы.
+              У form нет action и method: данные никуда не отправляются,
+              их обрабатывает JavaScript и показывает результат на месте.
+            -->
             <section class="auth">
                 <h2>Вход в аккаунт</h2>
                 <!-- Форма входа -->
+                <!-- id формы нужен встроенному скрипту ниже, чтобы слушать событие submit -->
                 <form id="loginForm">
+                    <!--
+                      label for="loginEmail" связывает подпись с полем: клик по
+                      тексту фокусирует input, скринридер произносит «Email».
+                      required — браузер сам не даст отправить пустую форму.
+                      type="email" проверяет формат, type="password" скрывает ввод.
+                    -->
                     <div class="auth__field">
                         <label for="loginEmail">Email</label>
                         <input type="email" id="loginEmail" required>
@@ -37,12 +57,18 @@
                         <label for="loginPassword">Пароль</label>
                         <input type="password" id="loginPassword" required>
                     </div>
+                    <!--
+                      type="submit" нужен именно для события submit: нажатие
+                      вызовет обработчик в JS, где стоит e.preventDefault().
+                    -->
                     <button type="submit">Войти</button>
+                    <!-- Пустой абзац: скрипт впишет сюда сообщение и покрасит его в зелёный/красный -->
                     <p id="loginMsg" class="auth__msg"></p>
                 </form>
 
                 <h2>Регистрация</h2>
                 <!-- Форма регистрации нового пользователя -->
+                <!-- Та же логика: label for, required, типы полей и id для скрипта -->
                 <form id="registerForm">
                     <div class="auth__field">
                         <label for="regName">Имя</label>
@@ -57,6 +83,7 @@
                         <input type="password" id="regPassword" required>
                     </div>
                     <button type="submit">Зарегистрироваться</button>
+                    <!-- Сюда JS выведет результат регистрации -->
                     <p id="registerMsg" class="auth__msg"></p>
                 </form>
             </section>
@@ -83,11 +110,23 @@
                 © 2026 U.I.A. Все права защищены.
             </div>
         </footer>
-        <!-- Скрипт аккаунтов (логика входа/регистрации в auth.js) -->
+        <!--
+          auth.js подключён с defer: он выполнится после разбора HTML, но до
+          события DOMContentLoaded. Поэтому функции loginUser/registerUser
+          уже существуют, когда сработает обработчик встроенного скрипта.
+        -->
         <script src="auth.js" defer></script>
         <!-- Обработка отправки форм (вызов функций из auth.js) -->
+        <!--
+          Небольшой код оставлен прямо в HTML; для больших сценариев его
+          обычно выносят в отдельный .js-файл.
+        -->
         <script>
+            // DOMContentLoaded нужен: этот тег без defer выполняется во время
+            // разбора страницы, когда формы в body могут быть ещё не созданы.
             document.addEventListener("DOMContentLoaded", () => {
+                // Ссылки на формы и на абзацы с сообщениями.
+                // Проверки ниже защищают код, если элемента на странице нет.
                 const loginForm = document.getElementById("loginForm");
                 const registerForm = document.getElementById("registerForm");
                 const loginMsg = document.getElementById("loginMsg");
@@ -96,13 +135,17 @@
                 // Обработка входа
                 if (loginForm) {
                     loginForm.addEventListener("submit", (e) => {
+                        // preventDefault отменяет обычную отправку формы —
+                        // иначе страница перезагрузилась бы и результат не увидеть.
                         e.preventDefault();
                         const email = document.getElementById("loginEmail").value;
                         const password = document.getElementById("loginPassword").value;
+                        // Функция из auth.js возвращает объект {ok, message}
                         const res = loginUser(email, password);
                         loginMsg.textContent = res.message;
                         loginMsg.style.color = res.ok ? "green" : "red";
                         if (res.ok) {
+                            // Полсекунды, чтобы пользователь успел прочитать сообщение
                             setTimeout(() => { window.location.href = "Shop.html"; }, 500);
                         }
                     });
@@ -118,6 +161,7 @@
                         const res = registerUser(name, email, password);
                         registerMsg.textContent = res.message;
                         registerMsg.style.color = res.ok ? "green" : "red";
+                        // После успешной регистрации очищаем поля: вход выполняется отдельно
                         if (res.ok) registerForm.reset();
                     });
                 }
