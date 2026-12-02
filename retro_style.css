@@ -1,69 +1,136 @@
 /* =========================
-   Стили страницы retro.html
-   ========================= */
+   Ретро-стиль: палитра и база
+   =========================
+   Учебное замечание: цвета и повторяющиеся значения вынесены в :root.
+   :root — это псевдокласс, который совпадает с <html>, поэтому переменные
+   доступны во всём документе. Записываем их как --имя: значение;
+   подставляем как var(--имя). Поменял оттенок в :root — обновились все
+   элементы. Это удобнее, чем искать один и тот же цвет по всему файлу. */
+
+:root{
+    --retro-bg:     #FFF0C2; /* тёплый жёлтый фон, как выцветшая бумага */
+    --retro-sun:    #FFB300; /* горчично-жёлтый акцент */
+    --retro-orange: #FF6A1A; /* яркий оранжевый для кнопок и акцентов */
+    --retro-burnt:  #C94E00; /* тёмный оранжевый для hover/рамок */
+    --retro-brown:  #4A2608; /* шоколадный: текст, контуры, тени */
+    --retro-cream:  #FFF8E6; /* светлая «бумага» для карточек и панелей */
+    --retro-stripe: rgba(255, 179, 0, 0.18); /* полупрозрачная полоса фона */
+    --retro-shadow: 6px 6px 0 var(--retro-brown); /* жёсткая ретро-тень без размытия */
+}
+
+html{
+    color: var(--retro-brown);
+}
+
+body{
+    margin: 0;
+    font-family: "Trebuchet MS", "Verdana", sans-serif;
+    color: var(--retro-brown);
+    background-color: var(--retro-bg);
+    /* repeating-linear-gradient рисует повторяющийся узор.
+       0deg — горизонтальные полосы (слева направо).
+       Участок transparent до 28px прозрачен, потом идёт полоса
+       --retro-stripe до 56px — и весь узор повторяется.
+       Такой фон даёт ретро-ощущение без картинок. */
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 28px,
+        var(--retro-stripe) 28px,
+        var(--retro-stripe) 56px
+    );
+}
 
 /* =========================
-   Базовые стили шапки
+   Шапка и навигация
    ========================= */
 
-/* Название и слоган: фиксированный блок; к правому краю его прижмёт
-   flex-родитель .heder через align-items: flex-end. */
-.NameandSlogan{
-    height: 180px;
-    width: 168px;
-}
-
-/* Здесь цвета записаны прямо в правиле. В Avangard_style.css они
-   вынесены в :root и подставляются через var() — так палитру проще
-   менять в одном месте. Если цвет используется один раз, можно и так. */
-html{
-    color:darkblue;
-    background-color: gold;
-}
-
-/* .heder — flex-колонка. Главная ось идёт вдоль flex-direction:
+/* header — flex-контейнер в колонку. Главная ось идёт вдоль flex-direction:
    при column это сверху вниз, поперечная — слева направо.
-   justify-content двигал бы детей по вертикали, align-items — по горизонтали.
-   Поэтому название прижато к правому краю через align-items: flex-end. */
-.heder{
+   align-items работает по поперечной оси, поэтому flex-end прижимает
+   блок названия к правому краю. justify-content двигал бы по вертикали. */
+header{
     display: flex;
     flex-direction: column;
-    align-items: flex-end; /* поперечная ось: название справа */
-    border-bottom: 1px black solid;
+    align-items: flex-end;
+    padding: 20px 24px 0;
+    background: linear-gradient(180deg, var(--retro-sun) 0%, var(--retro-orange) 100%);
+    border-bottom: 6px solid var(--retro-brown);
 }
 
-/* Навигация — строка (row по умолчанию): главная ось горизонтальная.
-   justify-content: space-around раскладывает ссылки по ширине,
-   align-items: center выравнивает их по высоте строки.
-   box-sizing: border-box включает padding и границу в width: 100%,
-   поэтому блок не станет шире окна из-за отступов. */
+/* Название и слоган — «табличка» на тёплом фоне шапки.
+   text-align: right выравнивает текст внутри блока по правому краю;
+   это не то же самое, что align-items у flex-родителя. */
+.NameandSlogan{
+    width: auto;
+    max-width: 360px;
+    padding: 10px 16px;
+    text-align: right;
+    background: var(--retro-cream);
+    border: 4px solid var(--retro-brown);
+    box-shadow: var(--retro-shadow);
+}
+
+.NameandSlogan h1{
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.NameandSlogan p{
+    margin: 6px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--retro-burnt);
+}
+
+/* Навигация — строка (flex-direction: row по умолчанию).
+   Главная ось горизонтальная: justify-content раскладывает ссылки по ней.
+   Поперечная ось вертикальная: align-items центрирует ссылки по высоте.
+   flex-wrap: wrap позволяет пунктам переноситься на узком экране.
+   box-sizing: border-box включает padding и border в width: 100%,
+   иначе панель стала бы шире экрана. */
 .Navigation{
     width: 100%;
+    margin-top: 20px;
     display: flex;
-    justify-content: space-around; /* главная ось: ссылки по ширине */
-    align-items: center;           /* поперечная ось: по центру по высоте */
-    gap: 8px;
-    padding: 10px 0;
-    border-top: 1px black solid;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    background: var(--retro-cream);
+    border-top: 4px solid var(--retro-brown);
+    border-left: 4px solid var(--retro-brown);
+    border-right: 4px solid var(--retro-brown);
     box-sizing: border-box;
 }
 
-/* Ссылки навигации */
+/* Ссылки как ретро-пилюли: border-radius: 999px даёт форму капсулы,
+   толстая рамка и жёсткая тень — узнаваемый «плакатный» вид. */
 .Navigation a{
     text-decoration: none;
-    color: #000;
-    padding: 6px 10px;
+    color: var(--retro-brown);
+    font-weight: 700;
+    padding: 8px 14px;
+    background: var(--retro-sun);
+    border: 3px solid var(--retro-brown);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--retro-brown);
+    transition: transform .15s, box-shadow .15s, background-color .15s;
 }
 
-/* :hover — псевдокласс наведения: подчёркивание появится, только пока
-   курсор находится над ссылкой. */
+/* :hover срабатывает при наведении курсора. transform сдвигает кнопку,
+   box-shadow увеличивается — создаётся ощущение, что кнопка приподнялась. */
 .Navigation a:hover{
-    text-decoration: underline;
+    background: var(--retro-orange);
+    color: var(--retro-cream);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--retro-brown);
 }
 
-/* h1 — обычный блок, не flex-контейнер. justify-content не центрирует
-   текст внутри него: это свойство работает с детьми flex/grid.
-   Для текста внутри блока нужен text-align (см. .retro_text ниже). */
 h1{
     margin: 0;
 }
@@ -72,421 +139,398 @@ h1{
    Карусель карточек
    ========================= */
 
-/* position: relative создаёт точку отсчёта для кнопок position: absolute.
-   margin: 24px auto центрирует блок по горизонтали, а padding: 0 48px
-   оставляет место под кнопки, чтобы они не закрывали карточки. */
+/* position: relative делает этот блок «опорой» для absolute-кнопок.
+   margin: 32px auto центрирует блок: auto делит свободное пространство
+   слева и справа поровну. padding оставляет место под стрелки. */
 .carousel{
     position: relative;
     max-width: 960px;
-    margin: 24px auto;
-    padding: 0 48px; /* место под кнопки */
+    margin: 32px auto;
+    padding: 0 52px;
 }
 
-/* display: flex ставит карточки в ряд, overflow-x: auto включает
-   горизонтальную прокрутку. scroll-snap-type: x mandatory заставляет
-   ленту останавливаться у начала карточки (scroll-snap-align: start),
-   scroll-behavior: smooth делает прокрутку плавной — в том числе
-   при прокрутке из JavaScript. */
+/* Горизонтальная лента: flex ставит карточки в ряд, overflow-x: auto
+   разрешает прокрутку. scroll-snap-type: x mandatory «прилипает» к карточке
+   (scroll-snap-align: start у .card), scroll-behavior: smooth делает
+   движение плавным — это работает и для JS-вызова scrollBy(). */
 .carousel-track{
     display: flex;
-    gap: 16px;
+    gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 8px 0;
+    padding: 8px 4px 16px;
     scrollbar-width: thin;
+    scrollbar-color: var(--retro-orange) var(--retro-cream);
 }
 
-/* ::-webkit-scrollbar оформляет полосу в Chrome/Safari;
-   для Firefox её делает тоньше scrollbar-width: thin выше. */
 .carousel-track::-webkit-scrollbar{
-    height: 8px;
+    height: 10px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb{
-    background: #ccc;
-    border-radius: 4px;
+    background: var(--retro-orange);
+    border: 2px solid var(--retro-brown);
+    border-radius: 999px;
 }
 
-/* flex: 0 0 260px = не расти, не сжиматься, ширина 260px.
-   overflow: hidden обрезает всё за скруглённой рамкой — картинка
-   не вылезает за углы карточки. */
+/* Карточка: flex: 0 0 260px — не расти, не сжиматься, базовая ширина 260px.
+   overflow: hidden обрезает картинку по скруглённым углам рамки. */
 .card{
     flex: 0 0 260px;
     scroll-snap-align: start;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    border: 4px solid var(--retro-brown);
+    border-radius: 18px;
     overflow: hidden;
-    background: #fff;
+    background: var(--retro-cream);
+    box-shadow: var(--retro-shadow);
 }
 
-/* object-fit: cover вписывает картинку в 100% × 160px с обрезкой,
-   не меняя пропорции; display: block убирает зазор под изображением. */
 .card img{
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
+    border-bottom: 4px solid var(--retro-brown);
 }
 
-/* Тело карточки: отступы */
 .card__body{
-    padding: 10px 12px;
+    padding: 12px 14px;
 }
 
-/* Заголовок карточки */
 .card__title{
     margin: 0 0 4px;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--retro-burnt);
 }
 
-/* Описание карточки */
 .card__desc{
     margin: 0;
     font-size: 14px;
-    color: #555;
+    color: var(--retro-brown);
 }
 
-/* Кнопки убраны из потока через absolute и привязаны к .carousel:
-   top: 50% ставит верх кнопки на середину, transform: translateY(-50%)
-   поднимает на половину высоты — кнопка оказывается точно по центру. */
+/* Кнопки карусели позиционируются абсолютно относительно .carousel.
+   top: 50% ставит верхний край на середину, а translateY(-50%)
+   сдвигает кнопку вверх на половину её собственной высоты — так
+   центр получается точным независимо от размера кнопки. */
 .carousel-btn{
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border: 1px solid #ddd;
+    width: 42px;
+    height: 42px;
+    border: 4px solid var(--retro-brown);
     border-radius: 50%;
-    background: #fff;
+    background: var(--retro-sun);
+    color: var(--retro-brown);
+    box-shadow: 3px 3px 0 var(--retro-brown);
     cursor: pointer;
-    font-size: 20px;
+    font-size: 24px;
+    font-weight: 700;
     line-height: 1;
 }
 
-/* left/right задают отступ от краёв карусели. */
 .carousel-btn--prev{ left: 4px; }
 .carousel-btn--next{ right: 4px; }
 
-/* :hover подсвечивает кнопку при наведении. */
 .carousel-btn:hover{
-    background: #f2f2f2;
+    background: var(--retro-orange);
+    color: var(--retro-cream);
+}
+
+.carousel-btn:active{
+    transform: translateY(-50%) translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--retro-brown);
+}
+
+/* =========================
+   Текст о стиле Retro
+   =========================
+   Главный пример осей flex:
+   flex-direction: column => главная ось вертикальная, поперечная — горизонтальная.
+   align-items: center выравнивает детей (h1, p) по поперечной оси,
+   то есть по горизонтали. justify-content здесь отвечал бы за вертикаль.
+   text-align: center — другая задача: центрирует строки текста внутри самих
+   абзацев. align-items двигает целые блоки, text-align — содержимое блока. */
+
+.retro_text{
+    max-width: 860px;
+    margin: 24px auto 48px;
+    padding: 32px 28px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--retro-cream);
+    border: 5px solid var(--retro-brown);
+    border-radius: 28px;
+    box-shadow: 10px 10px 0 var(--retro-brown);
+}
+
+.Retro_label{
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 8px 28px;
+    font-size: clamp(38px, 7vw, 64px);
+    line-height: 1;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--retro-orange);
+    background: var(--retro-sun);
+    border: 4px solid var(--retro-brown);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--retro-brown);
+    /* text-shadow со смещением и без размытия создаёт плоскую «плакатную»
+       тень, которая хорошо сочетается с жёсткой box-shadow. */
+    text-shadow: 3px 3px 0 var(--retro-brown);
+}
+
+.retro_text p{
+    max-width: 680px;
+    margin: 0 0 14px;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
 /* =========================
    Подвал (футер)
    ========================= */
 
-/* Подвал — flex по горизонтали: justify-content: space-between
-   раздвигает колонки к краям. flex-wrap: wrap позволяет перенести их
-   на новую строку; width: 100% у копирайта обеспечивает такую строку. */
 .site-footer{
     margin-top: 40px;
-    padding: 24px 20px 12px;
-    border-top: 1px solid #ddd;
-    background: #fafafa;
+    padding: 28px 24px 12px;
+    border-top: 6px solid var(--retro-brown);
+    background: var(--retro-sun);
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
     justify-content: space-between;
 }
 
-/* flex: 1 1 200px — колонки делят свободное место поровну. */
 .footer__col{
     flex: 1 1 200px;
     min-width: 180px;
+    padding: 14px;
+    background: var(--retro-cream);
+    border: 3px solid var(--retro-brown);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--retro-brown);
 }
 
 .footer__col h4{
     margin: 0 0 8px;
-    font-size: 16px;
+    font-size: 17px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .footer__col p{
     margin: 4px 0;
     font-size: 14px;
-    color: #555;
+    color: var(--retro-brown);
 }
 
 .footer__col a{
-    display: block;
+    display: inline-block;
     text-decoration: none;
-    color: #000;
-    margin: 4px 0;
+    color: var(--retro-brown);
+    font-weight: 700;
+    margin: 4px 6px 4px 0;
+    padding: 4px 10px;
     font-size: 14px;
+    background: var(--retro-sun);
+    border: 2px solid var(--retro-brown);
+    border-radius: 999px;
 }
 
-/* :hover — реакция на наведение, без JavaScript. */
 .footer__col a:hover{
-    text-decoration: underline;
+    background: var(--retro-orange);
+    color: var(--retro-cream);
 }
 
-/* Обычный блок: здесь нужен text-align: center для текста внутри строки.
-   align-items работал бы только у flex/grid и двигал бы целые элементы,
-   а не буквы в абзаце. */
 .footer__bottom{
     width: 100%;
     text-align: center;
-    font-size: 12px;
-    color: #888;
-    padding-top: 12px;
-    border-top: 1px solid #eee;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--retro-brown);
+    padding-top: 14px;
     margin-top: 8px;
 }
 
 /* =========================
-   Магазин (Shop.html)
+   Магазин / корзина / формы
+   (оставлены в том же ретро-стиле, если файл подключат к другим страницам)
    ========================= */
 
-/* max-width ограничивает ширину, margin: 24px auto центрирует блок:
-   браузер поровну делит свободное место слева и справа. */
 .shop{
     max-width: 960px;
-    margin: 24px auto;
+    margin: 32px auto;
     padding: 0 16px;
 }
 
 .shop h2{
     margin: 0 0 16px;
+    font-size: 32px;
+    color: var(--retro-burnt);
+    text-transform: uppercase;
 }
 
-/* Главная ось горизонтальная, поэтому align-items: center выравнивает
-   селект с подписью по высоте, а не по ширине. */
 .shop__filters{
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
+    font-weight: 700;
 }
 
 .shop__filters select{
-    padding: 6px 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background: #fff;
+    padding: 8px 12px;
+    font-family: inherit;
+    color: var(--retro-brown);
+    border: 3px solid var(--retro-brown);
+    border-radius: 999px;
+    background: var(--retro-cream);
 }
 
-/* auto-fill + minmax(220px, 1fr): число колонок считается само
-   по доступной ширине, без медиазапросов. */
 .product-grid{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    gap: 20px;
 }
 
-/* Карточка — flex-колонка: главная ось сверху вниз.
-   overflow: hidden прячет края картинки за скруглённой рамкой. */
 .product-card{
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    border: 4px solid var(--retro-brown);
+    border-radius: 18px;
     overflow: hidden;
-    background: #fff;
+    background: var(--retro-cream);
+    box-shadow: var(--retro-shadow);
     display: flex;
     flex-direction: column;
 }
 
-/* object-fit: cover обрезает лишнее, сохраняя пропорции фото,
-   чтобы картинка ровно закрыла отведённые 160px высоты. */
 .product-card img{
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
+    border-bottom: 4px solid var(--retro-brown);
 }
 
-/* flex: 1 растягивает тело вниз по главной оси колонки;
-   margin-top: auto у кнопки прижимает её к нижнему краю карточки. */
 .product-card__body{
-    padding: 10px 12px;
+    padding: 12px 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 4px;
     flex: 1;
 }
 
-.product-card__title{
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-}
+.product-card__title{ margin: 0; font-size: 16px; font-weight: 700; }
+.product-card__style{ margin: 0; font-size: 13px; color: var(--retro-burnt); font-weight: 700; }
+.product-card__price{ margin: 4px 0 10px; font-size: 15px; font-weight: 700; }
 
-.product-card__style{
-    margin: 0;
-    font-size: 13px;
-    color: #666;
-}
-
-.product-card__price{
-    margin: 4px 0 8px;
-    font-size: 15px;
-    font-weight: 600;
-}
-
-/* margin-top: auto забирает лишнее пространство над кнопкой. */
-.product-card button{
-    margin-top: auto;
-    padding: 8px 10px;
-    border: 1px solid #000;
-    background: #fff;
+.product-card button, #clearCart, .auth button[type="submit"]{
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--retro-brown);
+    padding: 8px 14px;
+    border: 3px solid var(--retro-brown);
+    border-radius: 999px;
+    background: var(--retro-sun);
+    box-shadow: 3px 3px 0 var(--retro-brown);
     cursor: pointer;
-    border-radius: 6px;
 }
 
-.product-card button:hover{
-    background: #f2f2f2;
+.product-card button:hover, #clearCart:hover, .auth button[type="submit"]:hover{
+    background: var(--retro-orange);
+    color: var(--retro-cream);
 }
 
-/* =========================
-   Корзина (Shop.html)
-   ========================= */
-
-/* Блок корзины */
 .cart{
     margin-top: 32px;
-    padding: 16px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fafafa;
+    padding: 20px;
+    border: 4px solid var(--retro-brown);
+    border-radius: 20px;
+    background: var(--retro-cream);
+    box-shadow: var(--retro-shadow);
 }
 
-/* flex-wrap: wrap разрешает перенести части строки на новую,
-   align-items: center выравнивает их по высоте.
-   :last-child убирает границу у последнего товара. */
 .cart__item{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
-    padding: 8px 0;
-    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+    border-bottom: 2px dashed rgba(74, 38, 8, 0.3);
 }
 
-.cart__item:last-child{
-    border-bottom: none;
-}
+.cart__item:last-child{ border-bottom: none; }
 
-/* Кнопки количества/удаления */
 .cart__qty button{
-    padding: 2px 8px;
-    border: 1px solid #ccc;
-    background: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    padding: 4px 10px;
+    color: var(--retro-brown);
+    border: 2px solid var(--retro-brown);
+    border-radius: 999px;
+    background: var(--retro-sun);
     cursor: pointer;
-    border-radius: 4px;
 }
 
-/* Итоговая сумма */
-.cart__total{
-    margin: 12px 0;
-    font-size: 16px;
-    font-weight: 600;
-}
+.cart__total{ margin: 12px 0; font-size: 16px; font-weight: 700; }
 
-/* #clearCart — селектор по id, то есть одна конкретная кнопка. */
-#clearCart{
-    padding: 8px 12px;
-    border: 1px solid #000;
-    background: #fff;
-    cursor: pointer;
-    border-radius: 6px;
-}
-
-/* :hover меняет фон только при наведении курсора. */
-#clearCart:hover{
-    background: #f2f2f2;
-}
-
-/* Кнопка «Купить» выделена чёрным: главное действие заметнее. */
 #checkoutBtn{
-    padding: 8px 12px;
-    border: 1px solid #000;
-    background: #000;
-    color: #fff;
-    cursor: pointer;
-    border-radius: 6px;
+    font-family: inherit;
+    font-weight: 700;
+    padding: 8px 14px;
     margin-left: 8px;
+    color: var(--retro-cream);
+    border: 3px solid var(--retro-brown);
+    border-radius: 999px;
+    background: var(--retro-orange);
+    box-shadow: 3px 3px 0 var(--retro-brown);
+    cursor: pointer;
 }
 
-#checkoutBtn:hover{
-    background: #333;
-}
+#checkoutBtn:hover{ background: var(--retro-burnt); }
 
-/* =========================
-   Вход / Регистрация (login.html)
-   ========================= */
-
-/* margin: 24px auto центрирует узкую форму по горизонтали. */
 .auth{
-    max-width: 420px;
-    margin: 24px auto;
-    padding: 0 16px;
+    max-width: 440px;
+    margin: 32px auto;
+    padding: 28px;
+    background: var(--retro-cream);
+    border: 5px solid var(--retro-brown);
+    border-radius: 24px;
+    box-shadow: var(--retro-shadow);
 }
 
-.auth h2{
-    margin: 24px 0 12px;
-}
+.auth h2{ margin: 12px 0 14px; color: var(--retro-burnt); text-transform: uppercase; }
 
-/* Поле — flex-колонка: главная ось вертикальная, метка над input. */
 .auth__field{
     display: flex;
     flex-direction: column;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+    font-weight: 700;
 }
 
-.auth__field label{
-    margin-bottom: 4px;
-    font-size: 14px;
-}
+.auth__field label{ margin-bottom: 6px; font-size: 14px; }
 
 .auth__field input{
-    padding: 8px 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    color: var(--retro-brown);
+    border: 3px solid var(--retro-brown);
+    border-radius: 14px;
+    background: #fff;
 }
 
-/* button[type="submit"] — селектор по атрибуту: только кнопка отправки.
-   :hover даёт отклик при наведении. */
-.auth button[type="submit"]{
-    padding: 8px 16px;
-    border: 1px solid #000;
-    background: #000;
-    color: #fff;
-    cursor: pointer;
-    border-radius: 6px;
-    margin-top: 4px;
+.auth__field input:focus{
+    outline: none;
+    background: var(--retro-bg);
 }
 
-.auth button[type="submit"]:hover{
-    background: #333;
-}
-
-/* Сообщение об успехе/ошибке */
-.auth__msg{
-    margin-top: 8px;
-    font-size: 14px;
-}
-
-/* =========================
-   Текст о стиле Retro — главный пример осей flex
-   ========================= */
-
-/* Запомни правило: главная ось = flex-direction, поперечная ей перпендикулярна.
-   Здесь flex-direction: column ⇒ главная ось сверху вниз, поперечная —
-   слева направо. Нам нужно выровнять заголовок и абзацы по горизонтали,
-   поэтому нужен align-items: center (поперечная ось).
-   justify-content: center выровнял бы их по вертикали внутри блока —
-   не та задача. А на самом h1 justify-content не работал бы вовсе:
-   h1 обычный блок, а свойство действует на детей flex/grid-контейнера.
-   text-align: center — ещё другая задача: он центрирует строки текста
-   внутри абзацев. align-items двигает целые элементы, text-align — текст. */
-.retro_text{
-    max-width: 960px;       /* как у карусели */
-    margin: 24px auto;      /* центрируем сам блок на странице */
-    padding: 0 16px;
-    box-sizing: border-box; /* padding входит в max-width: блок не шире 960px */
-    display: flex;
-    flex-direction: column;
-    align-items: center;    /* поперечная ось при column = горизонталь */
-    text-align: center;     /* центрируем текст внутри абзацев */
-}
+.auth__msg{ margin-top: 10px; font-size: 14px; font-weight: 700; }
