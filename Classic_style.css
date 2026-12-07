@@ -1,9 +1,11 @@
 /* =========================
-   Классический стиль главной страницы (main.html)
+   Классический стиль страниц main.html, Shop.html и login.html
    =========================
-   Отдельный файл темы, чтобы не менять общий style.css
-   у Shop.html и login.html. Палитра — «галерейная»: тёплая
-   бумага, тёмно-коричневые чернила, золото и бордо.
+   Одна тема на три страницы: шапка, подвал, палитра, шрифты,
+   карусель, каталог, корзина и формы входа/регистрации.
+   Палитра «галерейная»: тёплая бумага, тёмно-коричневые чернила,
+   золото и бордо. Стили магазина и форм добавлены ниже, в своих
+   разделах, чтобы не менять оформление главной страницы.
    ========================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap");
@@ -151,6 +153,15 @@ button:focus-visible{
 }
 
 .Navigation a:hover::after{
+    transform: scaleX(1);
+}
+
+/* Текущая страница выделена так же, как ссылка при наведении. */
+.Navigation a[aria-current="page"]{
+    color: var(--cl-burgundy);
+}
+
+.Navigation a[aria-current="page"]::after{
     transform: scaleX(1);
 }
 
@@ -420,6 +431,493 @@ h1{
 }
 
 /* =========================
+   Магазин и корзина (Shop.html)
+   ========================= */
+
+.shop{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 72px) 24px 0;
+}
+
+/* Заголовок раздела — та же капитель и золотая черта, что у подборки на главной. */
+.shop > h2{
+    margin: 0;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.shop > h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 14px 0 0;
+    background: var(--cl-gold);
+}
+
+.shop__filters{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 24px;
+    padding: 14px 18px;
+    background: var(--cl-paper);
+    border: 1px solid var(--cl-line);
+}
+
+.shop__filters label{
+    font-family: var(--cl-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cl-muted);
+}
+
+.shop__filters select,
+.auth__field input{
+    font-family: var(--cl-body);
+    font-size: 14px;
+    color: var(--cl-ink);
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    border-radius: 0;
+    padding: 9px 12px;
+}
+
+.shop__filters select:focus,
+.auth__field input:focus{
+    outline: none;
+    border-color: var(--cl-gold);
+    box-shadow: 0 0 0 2px rgba(169, 134, 63, .18);
+}
+
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.product-card{
+    display: flex;
+    flex-direction: column;
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 22px 45px -34px var(--cl-shadow);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.product-card:hover{
+    transform: translateY(-5px);
+    border-color: var(--cl-gold-soft);
+    box-shadow: 0 30px 50px -32px var(--cl-shadow);
+}
+
+.product-card img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--cl-line);
+    filter: saturate(.92) contrast(.98);
+}
+
+.product-card__body{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+    padding: 18px;
+    text-align: center;
+}
+
+.product-card__title{
+    margin: 0;
+    font-family: var(--cl-display);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.product-card__style{
+    margin: 0;
+    font-size: 12px;
+    font-style: italic;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+}
+
+.product-card__price{
+    margin: 8px 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Общий вид кнопок: «переплёт» с золотой окантовкой, при наведении — бордо. */
+.product-card button,
+#clearCart,
+#checkoutBtn,
+.auth button[type="submit"]{
+    font-family: var(--cl-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--cl-ink);
+    background: var(--cl-paper);
+    border: 1px solid var(--cl-gold-soft);
+    border-radius: 0;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.product-card button:hover,
+#clearCart:hover{
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+/* Кнопка прижата к низу карточки: карточки разной высоты выглядят ровно. */
+.product-card button{
+    margin-top: auto;
+}
+
+.cart{
+    margin-top: 48px;
+    padding: clamp(20px, 3vw, 32px);
+    background: var(--cl-paper);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 22px 45px -34px var(--cl-shadow);
+}
+
+.cart h2{
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cl-line);
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.cart__item{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cl-line);
+    font-size: 15px;
+}
+
+.cart__item:last-child{
+    border-bottom: none;
+}
+
+.cart__item > span:first-child{
+    flex: 1 1 220px;
+    font-family: var(--cl-display);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.cart__item > span:nth-child(2){
+    color: var(--cl-muted);
+}
+
+.cart__qty{
+    display: flex;
+    gap: 6px;
+}
+
+.cart__qty button{
+    font-family: var(--cl-body);
+    font-size: 14px;
+    color: var(--cl-ink);
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    border-radius: 0;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.cart__qty button:hover{
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+.cart__total{
+    margin: 20px 0;
+    font-family: var(--cl-display);
+    font-size: 22px;
+    letter-spacing: .04em;
+}
+
+#checkoutBtn{
+    margin-left: 8px;
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+#checkoutBtn:hover{
+    background: #4e1722;
+    border-color: #4e1722;
+    color: #fff;
+}
+
+/* =========================
+   Вход и регистрация (login.html)
+   ========================= */
+
+.auth{
+    max-width: 480px;
+    margin: 0 auto;
+    padding: clamp(36px, 6vw, 72px) 24px 0;
+}
+
+.auth h2{
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cl-line);
+    font-size: clamp(24px, 2.8vw, 32px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Вторая форма отделена от первой тонкой золотой линией. */
+.auth h2:not(:first-child){
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(169, 134, 63, .35);
+}
+
+.auth__field{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.auth__field label{
+    font-family: var(--cl-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--cl-muted);
+}
+
+.auth button[type="submit"]{
+    margin-top: 8px;
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+.auth button[type="submit"]:hover{
+    background: #4e1722;
+    border-color: #4e1722;
+    color: #fff;
+}
+
+.auth__msg{
+    min-height: 1.6em;
+    margin: 12px 0 0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* =========================
+   Художники (artists.html)
+   ========================= */
+
+.page-intro{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(44px, 7vw, 84px) 24px 0;
+    text-align: center;
+}
+
+.page-intro h2{
+    margin: 14px 0 0;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.page-intro h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 22px auto 0;
+    background: var(--cl-gold);
+}
+
+.page-intro > p:last-child{
+    max-width: 680px;
+    margin: 20px auto 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--cl-muted);
+}
+
+/* Переходы к разделам — маленькие «бирки» в цветах темы. */
+.style-jump{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+    max-width: 1180px;
+    margin: 30px auto 0;
+    padding: 0 24px;
+}
+
+.style-jump a{
+    padding: 8px 14px;
+    font-family: var(--cl-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cl-ink);
+    background: var(--cl-paper);
+    border: 1px solid var(--cl-line);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.style-jump a:hover{
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+/* scroll-margin не даёт якорю прижать заголовок раздела к самому верху. */
+.artist-style{
+    max-width: 1180px;
+    margin: 56px auto 0;
+    padding: 0 24px;
+    scroll-margin-top: 24px;
+}
+
+.artist-style__head{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cl-line);
+}
+
+.artist-style__head h2{
+    margin: 0;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.artist-style__head h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 14px 0 0;
+    background: var(--cl-gold);
+}
+
+.artist-style__head p{
+    margin: 0;
+    font-style: italic;
+    color: var(--cl-muted);
+}
+
+.artist-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.artist-card{
+    overflow: hidden;
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 22px 45px -34px var(--cl-shadow);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.artist-card:hover{
+    transform: translateY(-5px);
+    border-color: var(--cl-gold-soft);
+    box-shadow: 0 30px 50px -32px var(--cl-shadow);
+}
+
+.artist-card img{
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-bottom: 1px solid var(--cl-line);
+    filter: saturate(.92);
+}
+
+.artist-card__body{
+    padding: 18px;
+}
+
+.artist-card__name{
+    margin: 0;
+    font-family: var(--cl-display);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.artist-card__years{
+    margin: 2px 0 10px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+}
+
+.artist-card__text{
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cl-muted);
+}
+
+.artist-card__source{
+    display: inline-block;
+    margin-top: 12px;
+    padding-bottom: 1px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cl-gold);
+    border-bottom: 1px solid rgba(169, 134, 63, .4);
+}
+
+.artist-card__source:hover{
+    color: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+}
+
+/* =========================
    Адаптивность
    ========================= */
 
@@ -473,6 +971,19 @@ h1{
         padding: 40px 22px 18px;
         gap: 24px;
     }
+
+    .product-grid{
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+    }
+
+    .cart__item > span:first-child{
+        flex-basis: 100%;
+    }
+
+    .artist-card img{
+        height: 240px;
+    }
 }
 
 @media (max-width: 480px){
@@ -495,6 +1006,36 @@ h1{
     .card{
         flex-basis: 82%;
     }
+
+    .shop,
+    .auth{
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .cart{
+        padding: 18px;
+    }
+
+    .cart__qty{
+        flex-wrap: wrap;
+    }
+
+    #clearCart,
+    #checkoutBtn{
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .style-jump,
+    .artist-style{
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .artist-card img{
+        height: 220px;
+    }
 }
 
 /* Уважаем настройку «меньше движения». */
@@ -507,7 +1048,10 @@ h1{
     .carousel-btn,
     .Navigation a,
     .Navigation a::after,
-    .footer__col a{
+    .footer__col a,
+    .style-jump a,
+    .artist-card,
+    .product-card{
         transition: none;
     }
 }
