@@ -1,0 +1,513 @@
+/* =========================
+   Классический стиль главной страницы (main.html)
+   =========================
+   Отдельный файл темы, чтобы не менять общий style.css
+   у Shop.html и login.html. Палитра — «галерейная»: тёплая
+   бумага, тёмно-коричневые чернила, золото и бордо.
+   ========================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap");
+
+:root{
+    --cl-bg:        #f3ede1;  /* тёплый фон «старая бумага» */
+    --cl-paper:     #fbf7ee;  /* панели чуть светлее фона */
+    --cl-surface:   #fffdf8;  /* карточки и рамки */
+    --cl-ink:       #2a2118;  /* основной текст */
+    --cl-muted:     #6d5f4d;  /* вторичный текст */
+    --cl-gold:      #a9863f;  /* главный акцент — золото */
+    --cl-gold-soft: #c9ad74;  /* светлое золото для линий */
+    --cl-burgundy:  #6b2230;  /* акцент при наведении */
+    --cl-line:      #d8cbb2;  /* тонкие рамки */
+    --cl-shadow:    rgba(42, 33, 24, .16);
+    --cl-display:   "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --cl-body:      "Lora", Georgia, "Times New Roman", serif;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--cl-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cl-ink);
+    background-color: var(--cl-bg);
+    /* Мягкие световые пятна вместо текстуры-картинки:
+       создают ощущение бумаги и лёгкого объёма. */
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(201, 173, 116, .14), transparent 42%),
+        radial-gradient(circle at 85% 100%, rgba(107, 34, 48, .07), transparent 45%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4{
+    font-family: var(--cl-display);
+    font-weight: 500;
+    color: var(--cl-ink);
+}
+
+a:focus-visible,
+button:focus-visible{
+    outline: 2px solid var(--cl-burgundy);
+    outline-offset: 3px;
+}
+
+/* =========================
+   Шапка: центрированная «марка» галереи
+   ========================= */
+
+.heder{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px;
+    background: linear-gradient(180deg, rgba(255, 253, 248, .75), rgba(243, 237, 225, 0));
+    border-bottom: 3px double var(--cl-gold);
+}
+
+.NameandSlogan{
+    width: auto;
+    height: auto;
+    padding: 32px 0 20px;
+    text-align: center;
+}
+
+.NameandSlogan h1{
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 44px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.NameandSlogan p{
+    margin: 10px 0 0;
+    font-family: var(--cl-body);
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+}
+
+/* Тонкие «усы» по бокам слогана — газетный приём. */
+.NameandSlogan p::before,
+.NameandSlogan p::after{
+    content: "—";
+    margin: 0 .7em;
+    color: var(--cl-gold-soft);
+}
+
+/* Навигация — как подпись под гравюрой: капитель, разрядка, золотая линия. */
+.Navigation{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 4px;
+    padding: 6px 0 14px;
+    border-top: 1px solid rgba(169, 134, 63, .35);
+}
+
+.Navigation a{
+    position: relative;
+    padding: 10px 14px;
+    font-family: var(--cl-display);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cl-ink);
+    transition: color .2s ease;
+}
+
+/* Линия под ссылкой растёт из центра при наведении. */
+.Navigation a::after{
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+    height: 1px;
+    background: var(--cl-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .25s ease;
+}
+
+.Navigation a:hover{
+    color: var(--cl-burgundy);
+}
+
+.Navigation a:hover::after{
+    transform: scaleX(1);
+}
+
+h1{
+    margin: 0;
+}
+
+/* =========================
+   Вступление (hero)
+   ========================= */
+
+.hero{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vw, 92px) 24px clamp(20px, 4vw, 36px);
+    text-align: center;
+}
+
+.hero__eyebrow{
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+}
+
+.hero__title{
+    margin: 16px 0 0;
+    font-size: clamp(38px, 6.4vw, 72px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: .01em;
+}
+
+.hero__lead{
+    max-width: 640px;
+    margin: 22px auto 0;
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--cl-muted);
+}
+
+/* Декоративный ромб-разделитель под вступлением. */
+.hero::after{
+    content: "✦";
+    display: block;
+    margin: 36px auto 0;
+    font-family: var(--cl-display);
+    font-size: 18px;
+    color: var(--cl-gold);
+}
+
+/* =========================
+   Заголовок подборки
+   ========================= */
+
+.collection{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.collection__head{
+    max-width: 720px;
+    margin: 0 auto 4px;
+    text-align: center;
+}
+
+.collection__head h2{
+    margin: 0;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.collection__head h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: var(--cl-gold);
+}
+
+.collection__head p{
+    margin: 12px 0 0;
+    color: var(--cl-muted);
+    font-style: italic;
+}
+
+/* =========================
+   Карусель: карточки в рамках
+   ========================= */
+
+.carousel{
+    position: relative;
+    max-width: 1180px;
+    margin: 24px auto 0;
+    padding: 0 56px; /* место под круглые стрелки */
+}
+
+.carousel-track{
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 18px 4px 30px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cl-gold-soft) transparent;
+}
+
+.carousel-track::-webkit-scrollbar{
+    height: 6px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb{
+    background: var(--cl-gold-soft);
+    border-radius: 3px;
+}
+
+/* Карточка выглядит как работа в паспарту: внешняя рамка,
+   внутренний тонкий контур и мягкая тень. */
+.card{
+    position: relative;
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    padding: 10px;
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 22px 45px -34px var(--cl-shadow);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.card::before{
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(169, 134, 63, .35);
+    pointer-events: none;
+}
+
+.card:hover{
+    transform: translateY(-6px);
+    border-color: var(--cl-gold-soft);
+    box-shadow: 0 32px 55px -30px var(--cl-shadow);
+}
+
+.card img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid rgba(42, 33, 24, .12);
+    filter: saturate(.92) contrast(.98);
+}
+
+.card__body{
+    padding: 16px 8px 8px;
+    text-align: center;
+}
+
+.card__title{
+    margin: 0;
+    font-family: var(--cl-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.card__desc{
+    margin: 6px 0 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--cl-muted);
+}
+
+/* Круглые стрелки в цвете слоновой кости с золотым кантом. */
+.carousel-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cl-gold-soft);
+    border-radius: 50%;
+    background: rgba(251, 247, 238, .95);
+    color: var(--cl-burgundy);
+    font-family: var(--cl-display);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -14px var(--cl-shadow);
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.carousel-btn--prev{ left: 4px; }
+.carousel-btn--next{ right: 4px; }
+
+.carousel-btn:hover{
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+/* =========================
+   Подвал: тёмный, «переплёт» страницы
+   ========================= */
+
+.site-footer{
+    margin-top: 80px;
+    padding: 56px 32px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: space-between;
+    background: #251d16;
+    color: #e8dfcd;
+    border-top: 4px double var(--cl-gold);
+}
+
+.footer__col{
+    flex: 1 1 200px;
+    min-width: 180px;
+}
+
+.footer__col h4{
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cl-gold-soft);
+}
+
+.footer__col p{
+    margin: 6px 0;
+    font-size: 14px;
+    color: rgba(232, 223, 205, .72);
+}
+
+.footer__col a{
+    display: block;
+    margin: 6px 0;
+    font-size: 14px;
+    letter-spacing: .06em;
+    text-decoration: none;
+    color: rgba(232, 223, 205, .85);
+    transition: color .2s ease;
+}
+
+.footer__col a:hover{
+    color: var(--cl-gold-soft);
+}
+
+.footer__bottom{
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201, 173, 116, .25);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(232, 223, 205, .5);
+}
+
+/* =========================
+   Адаптивность
+   ========================= */
+
+@media (max-width: 760px){
+    .NameandSlogan{
+        padding: 24px 0 16px;
+    }
+
+    .NameandSlogan h1{
+        letter-spacing: .1em;
+    }
+
+    .Navigation{
+        padding-bottom: 10px;
+    }
+
+    .Navigation a{
+        padding: 8px 9px;
+        font-size: 13px;
+        letter-spacing: .1em;
+    }
+
+    .hero{
+        padding: 44px 20px 16px;
+    }
+
+    .hero__lead{
+        font-size: 16px;
+    }
+
+    .carousel{
+        padding: 0 44px;
+    }
+
+    .card{
+        flex-basis: 250px;
+    }
+
+    .card img{
+        height: 160px;
+    }
+
+    .carousel-btn{
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .site-footer{
+        margin-top: 56px;
+        padding: 40px 22px 18px;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 480px){
+    .NameandSlogan h1{
+        font-size: 24px;
+    }
+
+    .hero__title{
+        font-size: 34px;
+    }
+
+    .carousel{
+        padding: 0 14px;
+    }
+
+    .carousel-track{
+        gap: 16px;
+    }
+
+    .card{
+        flex-basis: 82%;
+    }
+}
+
+/* Уважаем настройку «меньше движения». */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    .card,
+    .carousel-btn,
+    .Navigation a,
+    .Navigation a::after,
+    .footer__col a{
+        transition: none;
+    }
+}

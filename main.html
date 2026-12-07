@@ -10,10 +10,13 @@
         -->
         <!-- Кодировка файла должна совпадать с объявленной, иначе русский текст станет нечитаемым -->
         <meta charset="UTF-8">
+        <!-- viewport сообщает телефону масштаб страницы: без него мобильный браузер
+             притворяется десктопом и показывает сайт уменьшенным -->
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <!-- Что написано на вкладке браузера и в результатах поиска -->
-        <title>U.I.A</title>
-        <!-- Внешний CSS: правила лежат в отдельном файле, поэтому страницы выглядят единообразно -->
-        <link rel="stylesheet" href="style.css">
+        <title>U.I.A — Галерея искусства</title>
+        <!-- У главной своя классическая тема; shop/login по-прежнему используют общий style.css -->
+        <link rel="stylesheet" href="Classic_style.css">
     </head>
     <body>
         <!--
@@ -61,27 +64,43 @@
         -->
         <main>
             <!--
-              section — логическая часть страницы. aria-label даёт ей название
-              для скринридера: видимого заголовка у карусели нет, поэтому без
-              подписи невидящий пользователь не поймёт, что это за блок.
+              Вступление главной: короткий «анонс» галереи. Это обычные
+              семантические блоки, вид им задаёт Classic_style.css.
             -->
-            <section class="carousel" aria-label="Карусель карточек">
-                <!--
-                  Пустой контейнер: карточки создаёт script.js (renderCarousel).
-                  id нужен JS, чтобы найти именно эту ленту; class — CSS, чтобы
-                  задать горизонтальную прокрутку и размеры.
-                -->
-                <div class="carousel-track" id="carouselTrack"></div>
-                <!--
-                  type="button" явно говорит: это не кнопка отправки формы
-                  (у <button> значение по умолчанию как раз submit).
-                  aria-label — подпись для скринридера, внутри только символ ‹/›.
-                  Декоративные элементы, наоборот, скрывают от скринридера через
-                  aria-hidden="true"; здесь кнопка рабочая, её нужно озвучивать.
-                -->
-                <button class="carousel-btn carousel-btn--prev" id="carouselPrev" type="button" aria-label="Предыдущая карточка">‹</button>
-                <button class="carousel-btn carousel-btn--next" id="carouselNext" type="button" aria-label="Следующая карточка">›</button>
+            <section class="hero">
+                <p class="hero__eyebrow">Галерея независимых художников</p>
+                <h2 class="hero__title">Искусство, которое живёт вне времени</h2>
+                <p class="hero__lead">Классическая коллекция U.I.A. — живопись, графика и авторские работы. Выбирайте произведения по стилю и настроению и собирайте собственную галерею.</p>
             </section>
+
+            <div class="collection">
+                <div class="collection__head">
+                    <h2>Избранные направления</h2>
+                    <p>Пять стилей — пять разных взглядов на мир. Листайте подборку стрелками или свайпом.</p>
+                </div>
+                <!--
+                  section — логическая часть страницы. aria-label даёт ей название
+                  для скринридера: видимого заголовка у карусели нет, поэтому без
+                  подписи невидящий пользователь не поймёт, что это за блок.
+                -->
+                <section class="carousel" aria-label="Карусель карточек">
+                    <!--
+                      Пустой контейнер: карточки создаёт script.js (renderCarousel).
+                      id нужен JS, чтобы найти именно эту ленту; class — CSS, чтобы
+                      задать горизонтальную прокрутку и размеры.
+                    -->
+                    <div class="carousel-track" id="carouselTrack"></div>
+                    <!--
+                      type="button" явно говорит: это не кнопка отправки формы
+                      (у <button> значение по умолчанию как раз submit).
+                      aria-label — подпись для скринридера, внутри только символ ‹/›.
+                      Декоративные элементы, наоборот, скрывают от скринридера через
+                      aria-hidden="true"; здесь кнопка рабочая, её нужно озвучивать.
+                    -->
+                    <button class="carousel-btn carousel-btn--prev" id="carouselPrev" type="button" aria-label="Предыдущая карточка">‹</button>
+                    <button class="carousel-btn carousel-btn--next" id="carouselNext" type="button" aria-label="Следующая карточка">›</button>
+                </section>
+            </div>
         </main>
         <!--
           Подвал: контакты, соцсети, копирайт.
