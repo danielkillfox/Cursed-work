@@ -1,327 +1,594 @@
-/* =========================
-   Палитра авангарда
-   ========================= */
+/* Плакатные шрифты: Archivo Black — тяжёлые заголовки, Rubik — текст.
+   Если интернета нет, браузер возьмёт запасные шрифты из стека ниже. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;700&display=swap");
 
-/* :root — это корневой элемент (<html>). Переменные вида --av-red
-   объявлены один раз здесь и доступны всему файлу. var(--av-red)
-   подставляет их значение на месте: изменишь число в :root — обновятся
-   все места, где использована переменная, без поиска по файлу.
-   Отсюда и вся палитра страницы Abstract.html. */
+/* =========================
+   Супрематизм: палитра
+   =========================
+   Малевич строил картины на белом поле из чистых фигур.
+   Отсюда и набор цветов: белый, чёрный, красный, синий, жёлтый.
+   Переменные один раз объявлены в :root и используются по всему файлу. */
 :root{
-    --av-bg:     #F5F2EA;  /* тёплый «бумажный» белый */
-    --av-ink:    #111111;  /* почти чёрный — основной текст и линии */
-    --av-red:    #E30613;  /* главный акцент */
-    --av-blue:   #0057B8;  /* второй акцент, точечно */
-    --av-yellow: #FFD400;  /* третий акцент, точечно */
-    --av-line:   #D8D2C4;  /* тонкие линии */
+    --sup-white:  #f5f5f0;  /* тёплый белый — фон страницы */
+    --sup-paper:  #ffffff;  /* чистый белый — карточки и панели */
+    --sup-ink:    #0e0e0e;  /* почти чёрный — текст, контуры, квадрат */
+    --sup-red:    #e2231a;  /* главный акцент */
+    --sup-blue:   #1a4fd6;  /* синий прямоугольник */
+    --sup-yellow: #ffd400;  /* жёлтый круг */
+    --sup-line:   #c9c9c0;  /* тонкие линии */
+    --sup-display:"Archivo Black", "Arial Black", Impact, sans-serif;
+    --sup-body:   "Rubik", "Trebuchet MS", Arial, sans-serif;
 }
 
-/* html задаёт цвета по умолчанию для всей страницы:
-   наследники подхватят их, если не зададут свои. */
-html{
-    color: var(--av-ink);
-    background-color: var(--av-bg);
-}
-
-/* =========================
-   Базовые стили шапки
-   ========================= */
-
-/* Название и слоган: фиксированный блок; к правому краю его прижмёт
-   flex-родитель header через align-items: flex-end. */
-.NameandSlogan{
-    height: 180px;
-    width: 168px;
-}
-
-/* Шапка — flex-колонка. Главная ось идёт вдоль flex-direction (column,
-   то есть сверху вниз), поперечная — слева направо. justify-content
-   работал бы по вертикали, align-items — по горизонтали, поэтому
-   название прижимается направо именно через align-items. */
-header{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end; /* поперечная ось: название справа */
-    border-top: 8px solid var(--av-red); /* красная полоса — типичный приём авангарда */
-    border-bottom: 3px var(--av-ink) solid;
-}
-
-/* Навигация — строка (row по умолчанию): главная ось горизонтальная,
-   поэтому justify-content раскладывает ссылки по ширине, а align-items
-   центрирует их по высоте. box-sizing: border-box включает padding
-   и границу в width: 100% — блок не вылезет за экран. */
-.Navigation{
-    width: 100%;
-    display: flex;
-    justify-content: space-around; /* главная ось: ссылки по ширине */
-    align-items: center;           /* поперечная ось: по центру по высоте */
-    gap: 8px;
-    padding: 10px 0;
-    border-top: 3px var(--av-ink) solid;
+*{
     box-sizing: border-box;
 }
 
-/* Ссылки навигации */
+html{
+    color: var(--sup-ink);
+    background: var(--sup-white);
+    scroll-behavior: smooth;
+}
+
+body{
+    margin: 0;
+    font-family: var(--sup-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--sup-ink);
+    background: var(--sup-white);
+    -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible{
+    outline: 3px solid var(--sup-blue);
+    outline-offset: 3px;
+}
+
+/* =========================
+   Шапка
+   ========================= */
+
+header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px;
+    background: var(--sup-paper);
+    border-top: 10px solid var(--sup-red);
+    border-bottom: 3px solid var(--sup-ink);
+}
+
+.NameandSlogan{
+    width: auto;
+    height: auto;
+    padding: 26px 0 18px;
+    text-align: center;
+}
+
+.NameandSlogan h1{
+    position: relative;
+    margin: 0;
+    padding-left: 34px;
+    font-family: var(--sup-display);
+    font-size: clamp(22px, 3.2vw, 40px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    /* Название галереи чуть «выпадает» из сетки — первый угол композиции. */
+    transform: rotate(2deg);
+    transform-origin: center;
+}
+
+/* Чёрный квадрат перед названием — цитата главного образа супрематизма. */
+.NameandSlogan h1::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    background: var(--sup-ink);
+    transform: translateY(-50%) rotate(-8deg);
+}
+
+.NameandSlogan p{
+    margin: 10px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: var(--sup-red);
+}
+
+.Navigation{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--sup-line);
+}
+
 .Navigation a{
+    position: relative;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
     text-decoration: none;
-    color: var(--av-ink);
-    padding: 6px 10px;
+    color: var(--sup-ink);
+    border: 2px solid transparent;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 
-/* :hover — псевдокласс наведения: цвет меняется, только пока курсор
-   над ссылкой. Обратная связь без JavaScript. */
 .Navigation a:hover{
-    color: var(--av-red);
-    text-decoration: underline;
+    color: var(--sup-paper);
+    background: var(--sup-ink);
 }
 
-/* h1 — обычный блок, не flex-контейнер: justify-content к его тексту
-   не применяется. Для центрации текста используй text-align. */
+.Navigation a[aria-current="page"]{
+    color: var(--sup-paper);
+    background: var(--sup-red);
+    border-color: var(--sup-red);
+}
+
 h1{
     margin: 0;
+}
+
+/* =========================
+   Вступление: супрематическая композиция
+   ========================= */
+
+.supremus{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(30px, 5vw, 56px) 24px 0;
+    text-align: center;
+}
+
+/* Белое поле, на котором абсолютно расставлены фигуры. */
+.supremus-art{
+    position: relative;
+    max-width: 900px;
+    height: clamp(220px, 34vw, 340px);
+    margin: 0 auto clamp(20px, 3vw, 34px);
+    background: var(--sup-paper);
+    border: 2px solid var(--sup-ink);
+    overflow: hidden;
+}
+
+.s-shape{
+    position: absolute;
+    display: block;
+}
+
+.s-black-square{
+    width: clamp(96px, 15vw, 150px);
+    height: clamp(96px, 15vw, 150px);
+    top: 8%;
+    left: 10%;
+    background: var(--sup-ink);
+    transform: rotate(-7deg);
+}
+
+.s-red-bar{
+    width: clamp(150px, 28vw, 250px);
+    height: clamp(38px, 6vw, 56px);
+    top: 40%;
+    right: 8%;
+    background: var(--sup-red);
+    transform: rotate(-16deg);
+}
+
+.s-blue-rect{
+    width: clamp(44px, 6vw, 62px);
+    height: clamp(110px, 18vw, 168px);
+    top: 6%;
+    right: 26%;
+    background: var(--sup-blue);
+    transform: rotate(7deg);
+}
+
+.s-yellow-circle{
+    width: clamp(70px, 11vw, 96px);
+    height: clamp(70px, 11vw, 96px);
+    bottom: 9%;
+    left: 36%;
+    background: var(--sup-yellow);
+    border-radius: 50%;
+}
+
+.s-black-bar{
+    width: clamp(170px, 32vw, 300px);
+    height: 10px;
+    bottom: 24%;
+    left: 7%;
+    background: var(--sup-ink);
+    transform: rotate(12deg);
+}
+
+.s-small-dot{
+    width: 18px;
+    height: 18px;
+    top: 24%;
+    left: 45%;
+    background: var(--sup-red);
+    border-radius: 50%;
+}
+
+.supremus__eyebrow{
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .36em;
+    text-transform: uppercase;
+    color: var(--sup-red);
+}
+
+.supremus__title{
+    margin: 12px 0 0;
+    font-family: var(--sup-display);
+    font-size: clamp(46px, 10vw, 116px);
+    font-weight: 400;
+    line-height: .9;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    /* Главный заголовок наклонён сильнее остальных. */
+    transform: rotate(-4deg);
+    transform-origin: center;
+}
+
+.supremus__lead{
+    max-width: 620px;
+    margin: 20px auto 0;
+    font-size: 18px;
+    color: #333;
 }
 
 /* =========================
    Карусель карточек
    ========================= */
 
-/* position: relative задаёт координатную точку для кнопок absolute.
-   margin: 24px auto центрирует блок (свободные поля слева и справа
-   равны), padding: 0 48px оставляет место под кнопки по бокам. */
 .carousel{
     position: relative;
-    max-width: 960px;
-    margin: 24px auto;
-    padding: 0 48px; /* место под кнопки */
+    max-width: 1180px;
+    margin: 36px auto 0;
+    padding: 0 56px;
 }
 
-/* display: flex создаёт ряд карточек, overflow-x: auto — прокрутку.
-   scroll-snap-type: x mandatory привязывает остановку к началу карточки
-   (scroll-snap-align: start у .card), scroll-behavior: smooth делает
-   прокрутку плавной, в том числе при вызове из JavaScript. */
 .carousel-track{
     display: flex;
-    gap: 16px;
+    gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding: 8px 0;
+    padding: 8px 4px 22px;
     scrollbar-width: thin;
+    scrollbar-color: var(--sup-ink) transparent;
 }
 
-/* ::-webkit-scrollbar оформляется в Chrome/Safari; для Firefox —
-   scrollbar-width: thin выше. Полоса тоже окрашена в цвет палитры. */
 .carousel-track::-webkit-scrollbar{
     height: 8px;
 }
 
 .carousel-track::-webkit-scrollbar-thumb{
-    background: var(--av-red);
+    background: var(--sup-ink);
     border-radius: 0;
 }
 
-/* flex: 0 0 260px фиксирует ширину карточки (не расти, не сжиматься).
-   overflow: hidden обрезает содержимое по рамке — важно при жёстких
-   углах и для аккуратных краёв картинки. */
+/* Карточка — прямоугольник в духе конструктивистского плаката:
+   жёсткие углы, толстая рамка, сдвинутая тень. */
 .card{
     flex: 0 0 260px;
     scroll-snap-align: start;
-    border: 2px solid var(--av-ink);
-    border-radius: 0;
     overflow: hidden;
-    background: #fff;
+    background: var(--sup-paper);
+    border: 2px solid var(--sup-ink);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 
-/* :hover меняет цвет рамки при наведении: карточка «отзывается».
-   Один акцент из :root — вся палитра остаётся согласованной. */
 .card:hover{
-    border-color: var(--av-red);
+    transform: translate(-3px, -3px);
+    border-color: var(--sup-red);
+    box-shadow: 6px 6px 0 var(--sup-ink);
 }
 
-/* object-fit: cover заполняет область 100% × 160px, обрезая лишнее
-   по краям и сохраняя пропорции; display: block убирает строчный зазор. */
 .card img{
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
+    border-bottom: 2px solid var(--sup-ink);
+    filter: grayscale(.15) contrast(1.05);
 }
 
-/* Тело карточки: отступы */
 .card__body{
-    padding: 10px 12px;
+    padding: 12px 14px;
 }
 
-/* Заголовок карточки */
 .card__title{
+    width: fit-content;
     margin: 0 0 4px;
+    font-family: var(--sup-display);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 400;
+    text-transform: uppercase;
+    transform-origin: left center;
 }
 
-/* Описание карточки */
+/* Названия картин тоже «разъезжаются» по углам, но слабее заголовков:
+   карточки не должны разваливаться на части. */
+.card:nth-child(3n+1) .card__title{ transform: rotate(-2deg); }
+.card:nth-child(3n+2) .card__title{ transform: rotate(1.5deg); }
+.card:nth-child(3n+3) .card__title{ transform: rotate(-1deg); }
+
 .card__desc{
     margin: 0;
     font-size: 14px;
-    color: var(--av-ink);
+    color: #444;
 }
 
-/* Кнопки выведены из потока через absolute; их координаты считаются
-   от .carousel (position: relative). top: 50% + translateY(-50%)
-   — стандартный приём точной вертикальной центрации. */
 .carousel-btn{
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border: 2px solid var(--av-ink);
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--sup-ink);
     border-radius: 0;
-    background: #fff;
-    color: var(--av-ink);
+    background: var(--sup-paper);
+    color: var(--sup-ink);
     cursor: pointer;
+    font-family: var(--sup-display);
     font-size: 20px;
     line-height: 1;
+    transition: background .15s ease, color .15s ease;
 }
 
-/* left/right — расстояние до краёв карусели. */
 .carousel-btn--prev{ left: 4px; }
 .carousel-btn--next{ right: 4px; }
 
-/* :hover заливает кнопку акцентным цветом — видно, что она активна. */
 .carousel-btn:hover{
-    background: var(--av-red);
-    color: #fff;
+    background: var(--sup-red);
+    border-color: var(--sup-red);
+    color: var(--sup-paper);
 }
 
 /* =========================
-   Подвал (футер)
+   Статья о стиле
    ========================= */
 
-/* Подвал — flex по горизонтали: justify-content: space-between
-   раздвигает колонки к краям, flex-wrap: wrap переносит их на узком
-   экране. width: 100% у копирайта заставляет его уйти на новую строку. */
-.site-footer{
-    margin-top: 40px;
-    padding: 24px 20px 12px;
-    border-top: 2px solid var(--av-ink);
-    background: var(--av-bg);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
+.style-article{
+    position: relative;
+    max-width: 780px;
+    margin: clamp(30px, 5vw, 56px) auto;
+    padding: clamp(26px, 4vw, 44px);
+    background: var(--sup-paper);
+    border: 2px solid var(--sup-ink);
 }
 
-/* flex: 1 1 200px — колонки растут и сжимаются, стартуя с 200px. */
+/* Красная вертикальная полоса слева — как акцент на плакате. */
+.style-article::before{
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 32px;
+    width: 10px;
+    height: 120px;
+    background: var(--sup-red);
+}
+
+.style-article h2{
+    position: relative;
+    width: fit-content;
+    margin: 40px 0 12px;
+    padding-left: 26px;
+    font-family: var(--sup-display);
+    font-size: clamp(21px, 3vw, 28px);
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+    /* Ширина по тексту, чтобы при повороте блок не задевал рамку статьи. */
+    transform-origin: left center;
+}
+
+/* Каждый раздел — свой угол: сетка окончательно «сломана». */
+.style-article h2:nth-of-type(1){ transform: rotate(-2.5deg); }
+.style-article h2:nth-of-type(2){ transform: rotate(2deg); }
+.style-article h2:nth-of-type(3){ transform: rotate(-1.5deg); }
+
+.style-article h2:first-child{
+    margin-top: 0;
+}
+
+/* Маленький чёрный квадрат перед каждым подзаголовком. */
+.style-article h2::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .28em;
+    width: 14px;
+    height: 14px;
+    background: var(--sup-ink);
+    transform: rotate(-6deg);
+}
+
+.style-article p{
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #2c2c2c;
+}
+
+.style-article ul{
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.style-article li{
+    position: relative;
+    margin: 10px 0;
+    padding-left: 30px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.style-article li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 12px;
+    height: 12px;
+    background: var(--sup-red);
+}
+
+.style-article li:nth-child(3n+2)::before{
+    background: var(--sup-blue);
+}
+
+.style-article li:nth-child(3n+3)::before{
+    background: var(--sup-yellow);
+}
+
+.style-article__note{
+    margin: 28px 0 0;
+    padding: 16px 20px;
+    font-weight: 700;
+    font-style: italic;
+    border-left: 8px solid var(--sup-red);
+    background: var(--sup-white);
+}
+
+/* =========================
+   Подвал
+   ========================= */
+
+.site-footer{
+    margin-top: 60px;
+    padding: 40px 28px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: space-between;
+    background: var(--sup-ink);
+    color: var(--sup-white);
+    border-top: 8px solid var(--sup-red);
+}
+
 .footer__col{
     flex: 1 1 200px;
     min-width: 180px;
 }
 
 .footer__col h4{
-    margin: 0 0 8px;
+    margin: 0 0 10px;
+    font-family: var(--sup-display);
     font-size: 16px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--sup-yellow);
 }
 
 .footer__col p{
     margin: 4px 0;
     font-size: 14px;
-    color: var(--av-ink);
+    color: rgba(245, 245, 240, .72);
 }
 
 .footer__col a{
     display: block;
-    text-decoration: none;
-    color: var(--av-ink);
     margin: 4px 0;
     font-size: 14px;
+    text-decoration: none;
+    color: var(--sup-white);
+    transition: color .15s ease;
 }
 
-/* :hover подсвечивает ссылку акцентом из :root. */
 .footer__col a:hover{
-    color: var(--av-red);
-    text-decoration: underline;
+    color: var(--sup-yellow);
 }
 
-/* Обычный блок: text-align: center центрирует текст внутри него.
-   align-items тут не помог — он работает только с детьми flex/grid.
-   text-align двигает содержимое строки, align-items — целые элементы. */
 .footer__bottom{
     width: 100%;
+    margin-top: 10px;
+    padding-top: 14px;
     text-align: center;
     font-size: 12px;
-    color: var(--av-ink);
-    padding-top: 12px;
-    border-top: 1px solid var(--av-line);
-    margin-top: 8px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(245, 245, 240, .5);
+    border-top: 1px solid rgba(245, 245, 240, .18);
 }
 
 /* =========================
-   Магазин (Shop.html)
+   Магазин / корзина / формы
+   (на случай, если файл подключат к другим страницам)
    ========================= */
 
-/* max-width задаёт предел, margin: 24px auto центрирует контейнер:
-   браузер делит свободное место слева и справа поровну. */
 .shop{
-    max-width: 960px;
-    margin: 24px auto;
-    padding: 0 16px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
 }
 
-/* Заголовок раздела — один из акцентов палитры. */
 .shop h2{
-    margin: 0 0 16px;
-    color: var(--av-red);
+    margin: 0 0 18px;
+    font-family: var(--sup-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--sup-ink);
 }
 
-/* Главная ось горизонтальная, так что align-items: center выравнивает
-   селект и подпись по высоте строки. */
 .shop__filters{
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .shop__filters select{
-    padding: 6px 10px;
-    border: 2px solid var(--av-ink);
+    padding: 7px 11px;
+    font-family: var(--sup-body);
+    border: 2px solid var(--sup-ink);
     border-radius: 0;
-    background: #fff;
+    background: var(--sup-paper);
 }
 
-/* auto-fill + minmax: сетка сама выбирает число колонок по ширине окна.
-   Это альтернатива медиазапросам для адаптивности. */
 .product-grid{
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 16px;
+    gap: 18px;
 }
 
-/* Карточка — flex-колонка; overflow: hidden прячет всё, что выходит
-   за рамку, включая края изображения. */
 .product-card{
-    border: 2px solid var(--av-ink);
+    border: 2px solid var(--sup-ink);
     border-radius: 0;
     overflow: hidden;
-    background: #fff;
+    background: var(--sup-paper);
     display: flex;
     flex-direction: column;
 }
 
-/* object-fit: cover сохраняет пропорции и обрезает лишнее,
-   чтобы картинка заняла всю отведённую область. */
 .product-card img{
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
+    border-bottom: 2px solid var(--sup-ink);
 }
 
-/* flex: 1 растягивает тело по вертикали (главной оси колонки),
-   margin-top: auto у кнопки прижимает её к низу карточки. */
 .product-card__body{
-    padding: 10px 12px;
+    padding: 12px 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -330,165 +597,245 @@ h1{
 
 .product-card__title{
     margin: 0;
+    font-family: var(--sup-display);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 400;
+    text-transform: uppercase;
 }
 
 .product-card__style{
     margin: 0;
     font-size: 13px;
-    color: var(--av-blue); /* редкий синий акцент */
+    font-weight: 700;
+    color: var(--sup-blue);
 }
 
 .product-card__price{
-    margin: 4px 0 8px;
+    margin: 4px 0 10px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-/* margin-top: auto забирает свободное место над кнопкой. */
-.product-card button{
+.product-card button,
+#clearCart,
+#checkoutBtn,
+.auth button[type="submit"]{
     margin-top: auto;
-    padding: 8px 10px;
-    border: 2px solid var(--av-ink);
-    background: #fff;
+    padding: 9px 12px;
+    font-family: var(--sup-body);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border: 2px solid var(--sup-ink);
+    border-radius: 0;
+    background: var(--sup-paper);
+    color: var(--sup-ink);
     cursor: pointer;
-    border-radius: 0;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 
-/* :hover на кнопке использует тот же красный из :root. */
-.product-card button:hover{
-    background: var(--av-red);
-    color: #fff;
+.product-card button:hover,
+#clearCart:hover{
+    background: var(--sup-ink);
+    color: var(--sup-paper);
 }
 
-/* =========================
-   Корзина (Shop.html)
-   ========================= */
-
-/* Блок корзины */
 .cart{
-    margin-top: 32px;
-    padding: 16px;
-    border: 2px solid var(--av-ink);
+    margin-top: 36px;
+    padding: 20px;
+    border: 2px solid var(--sup-ink);
     border-radius: 0;
-    background: var(--av-bg);
+    background: var(--sup-paper);
 }
 
-/* Строка товара: flex-wrap: wrap разрешает перенести части на новую
-   строку, align-items: center выравнивает их по высоте строки.
-   :last-child убирает лишнюю линию под последним товаром. */
 .cart__item{
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 16px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--av-line);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--sup-line);
 }
 
 .cart__item:last-child{
     border-bottom: none;
 }
 
-/* Кнопки количества/удаления */
 .cart__qty button{
-    padding: 2px 8px;
-    border: 2px solid var(--av-ink);
-    background: #fff;
+    padding: 3px 9px;
+    border: 2px solid var(--sup-ink);
+    background: var(--sup-paper);
     cursor: pointer;
     border-radius: 0;
 }
 
-/* Итоговая сумма */
 .cart__total{
-    margin: 12px 0;
+    margin: 14px 0;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
-/* # — селектор по id: стиль относится к одной конкретной кнопке. */
-#clearCart{
-    padding: 8px 12px;
-    border: 2px solid var(--av-ink);
-    background: #fff;
-    cursor: pointer;
-    border-radius: 0;
-}
-
-/* :hover меняет фон только при наведении. */
-#clearCart:hover{
-    background: var(--av-red);
-    color: #fff;
-}
-
-/* Кнопка «Купить» выделена акцентом: главное действие заметнее. */
 #checkoutBtn{
-    padding: 8px 12px;
-    border: 2px solid var(--av-ink);
-    background: var(--av-red);
-    color: #fff;
-    cursor: pointer;
-    border-radius: 0;
     margin-left: 8px;
+    background: var(--sup-red);
+    border-color: var(--sup-red);
+    color: var(--sup-paper);
 }
 
 #checkoutBtn:hover{
-    background: var(--av-ink);
+    background: var(--sup-ink);
+    border-color: var(--sup-ink);
 }
 
-/* =========================
-   Вход / Регистрация (login.html)
-   ========================= */
-
-/* Узкая форма центрируется теми же margin: 24px auto. */
 .auth{
-    max-width: 420px;
-    margin: 24px auto;
+    max-width: 460px;
+    margin: 40px auto;
     padding: 0 16px;
 }
 
 .auth h2{
-    margin: 24px 0 12px;
+    margin: 24px 0 14px;
+    font-family: var(--sup-display);
+    font-weight: 400;
+    text-transform: uppercase;
 }
 
-/* Поле — flex-колонка: главная ось вертикальная, метка будет над input. */
 .auth__field{
     display: flex;
     flex-direction: column;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .auth__field label{
-    margin-bottom: 4px;
-    font-size: 14px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
 }
 
 .auth__field input{
-    padding: 8px 10px;
-    border: 2px solid var(--av-ink);
+    padding: 9px 11px;
+    font-family: var(--sup-body);
+    font-size: 15px;
+    border: 2px solid var(--sup-ink);
     border-radius: 0;
-    font-size: 14px;
+    background: var(--sup-paper);
 }
 
-/* button[type="submit"] — селектор по атрибуту: только кнопка отправки.
-   :hover даёт видимый отклик при наведении. */
+.auth__field input:focus{
+    outline: none;
+    background: var(--sup-white);
+}
+
 .auth button[type="submit"]{
-    padding: 8px 16px;
-    border: 2px solid var(--av-ink);
-    background: var(--av-red);
-    color: #fff;
-    cursor: pointer;
-    border-radius: 0;
-    margin-top: 4px;
+    width: 100%;
+    margin-top: 6px;
+    background: var(--sup-red);
+    border-color: var(--sup-red);
+    color: var(--sup-paper);
 }
 
 .auth button[type="submit"]:hover{
-    background: var(--av-ink);
+    background: var(--sup-ink);
+    border-color: var(--sup-ink);
 }
 
-/* Сообщение об успехе/ошибке */
 .auth__msg{
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 14px;
+    font-weight: 700;
+}
+
+/* =========================
+   Адаптивность
+   ========================= */
+
+@media (max-width: 760px){
+    .NameandSlogan{
+        padding: 20px 0 14px;
+    }
+
+    .NameandSlogan h1{
+        padding-left: 28px;
+    }
+
+    .NameandSlogan h1::before{
+        width: 18px;
+        height: 18px;
+    }
+
+    .Navigation a{
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .carousel{
+        padding: 0 46px;
+    }
+
+    .card{
+        flex-basis: 230px;
+    }
+
+    .style-article{
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .site-footer{
+        padding: 32px 20px 14px;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 480px){
+    .supremus-art{
+        height: 210px;
+    }
+
+    .supremus__title{
+        font-size: 44px;
+    }
+
+    .supremus__lead{
+        font-size: 16px;
+    }
+
+    .carousel{
+        padding: 0 14px;
+    }
+
+    .carousel-track{
+        gap: 14px;
+    }
+
+    .card{
+        flex-basis: 82%;
+    }
+
+    .style-article{
+        padding: 22px 18px;
+    }
+
+    .style-article h2{
+        margin-top: 32px;
+    }
+
+    .style-article p{
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+
+    .card,
+    .carousel-btn,
+    .Navigation a,
+    .footer__col a{
+        transition: none;
+    }
 }
