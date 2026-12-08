@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <!-- Служебная часть страницы: кодировка, масштаб для телефона, заголовок вкладки и тема. -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>U.I.A — Художники по стилям</title>
+        <!-- Та же классическая тема, что и на main.html, Shop.html и login.html. -->
+        <link rel="stylesheet" href="Classic_style.css">
+    </head>
+    <body>
+        <!-- Шапка: единая для всех страниц галереи. -->
+        <header class="heder">
+            <div class="NameandSlogan">
+                <h1>Union of Independent Artists</h1>
+                <p>test slogan</p>
+            </div>
+            <div class="Navigation">
+                <a href="main.html">Home</a>
+                <a href="#">Gallery</a>
+                <!-- aria-current говорит скринридеру и CSS, что это текущая страница. -->
+                <a href="artists.html" aria-current="page">Artists</a>
+                <a href="#">Styles</a>
+                <a href="Shop.html">Каталог</a>
+                <a href="Shop.html#cart">Корзина</a>
+                <a id="authLink" href="login.html">Вход</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Вступление повторяет приёмы главной: капитель, разрядка, золотая черта. -->
+            <section class="page-intro">
+                <p class="hero__eyebrow">Мастера, стоящие за направлениями</p>
+                <h2>Художники галереи</h2>
+                <p>Шесть стилей представлены в карусели и каталоге U.I.A. Ниже — портреты и краткие справки о художниках, которые сформировали каждый из этих языков искусства.</p>
+            </section>
+
+            <!-- Быстрые переходы к разделам: ссылки ведут на id соответствующих секций. -->
+            <nav class="style-jump" aria-label="Переход к стилям">
+                <a href="#impressionism">Импрессионизм</a>
+                <a href="#abstraction">Абстракционизм</a>
+                <a href="#popart">Поп-арт</a>
+                <a href="#cartoon">Мультяшный стиль</a>
+                <a href="#minimalism">Минимализм</a>
+                <a href="#baroque">Барокко</a>
+            </nav>
+
+            <!-- ========================= Импрессионизм ========================= -->
+            <section class="artist-style" id="impressionism">
+                <div class="artist-style__head">
+                    <h2>Импрессионизм</h2>
+                    <p>Свет, воздух и мгновение</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/monet.jpg" alt="Портрет Клода Моне">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Клод Моне</h3>
+                            <p class="artist-card__years">1840 — 1926</p>
+                            <p class="artist-card__text">Основатель импрессионизма. Картина «Впечатление. Восходящее солнце» дала направлению название, а поздние «Кувшинки» превратили пейзаж в почти абстрактное поле цвета.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/renoir.jpg" alt="Портрет Пьера-Огюста Ренуара">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Пьер-Огюст Ренуар</h3>
+                            <p class="artist-card__years">1841 — 1919</p>
+                            <p class="artist-card__text">Мастер светлых, тёплых полотен: «Бал в Мулен де ла Галет» и множество портретов. Он соединил импрессионистскую манеру с интересом к человеку и быту.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Pierre_Auguste_Renoir,_uncropped_image.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================= Абстракционизм ========================= -->
+            <section class="artist-style" id="abstraction">
+                <div class="artist-style__head">
+                    <h2>Абстракционизм</h2>
+                    <p>Форма и цвет без предмета</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/kandinsky.jpg" alt="Портрет Василия Кандинского">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Василий Кандинский</h3>
+                            <p class="artist-card__years">1866 — 1944</p>
+                            <p class="artist-card__text">Теоретик и один из основателей абстрактной живописи. Считал цвет «клавишами» души и строил композиции по законам музыки.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Kandinsky_-_Vassily_Kandinsky_by_Adolf_Elnain_Photo_credits_-_Georges_Meguerditchian.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/malevich.jpg" alt="Портрет Казимира Малевича">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Казимир Малевич</h3>
+                            <p class="artist-card__years">1879 — 1935</p>
+                            <p class="artist-card__text">Создатель супрематизма. «Чёрный квадрат» стал точкой отсчёта для геометрической абстракции и повлиял на дизайн XX века.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Casimir_Malevich_photo_(cleaned_up).jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================= Поп-арт ========================= -->
+            <section class="artist-style" id="popart">
+                <div class="artist-style__head">
+                    <h2>Поп-арт</h2>
+                    <p>Яркие образы массовой культуры</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/warhol.jpg" alt="Портрет Энди Уорхола">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Энди Уорхол</h3>
+                            <p class="artist-card__years">1928 — 1987</p>
+                            <p class="artist-card__text">Главная фигура поп-арта: шелкография, повтор и звёзды медиа. Его «Золотая Мэрилин» превратила репродукцию в самостоятельный символ эпохи.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Andy_Warhol_by_Bernard_Gotfryd_1980.png" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/lichtenstein.jpg" alt="Портрет Роя Лихтенштейна">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Рой Лихтенштейн</h3>
+                            <p class="artist-card__years">1923 — 1997</p>
+                            <p class="artist-card__text">Перенёс язык комикса в живопись: крупные кадры, точки Бен-Дэй, чистые цвета и облачка с репликами.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Roy_Lichtenstein,_painter_1969_(cropped).jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================= Мультяшный стиль ========================= -->
+            <section class="artist-style" id="cartoon">
+                <div class="artist-style__head">
+                    <h2>Мультяшный стиль</h2>
+                    <p>Игривость и округлые формы</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/disney.jpg" alt="Портрет Уолта Диснея">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Уолт Дисней</h3>
+                            <p class="artist-card__years">1901 — 1966</p>
+                            <p class="artist-card__text">Создатель Микки Мауса и классической мультяшной эстетики: большие глаза, гибкая линия и выразительные персонажи.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Walt_Disney_1946_(cropped2).JPG" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/jones.jpg" alt="Портрет Чака Джонса">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Чак Джонс</h3>
+                            <p class="artist-card__years">1912 — 2010</p>
+                            <p class="artist-card__text">Мастер коротких мультфильмов: Багз Банни, Том и Джерри. Его персонажи живут за счёт ритма, мимики и точной линии.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Chuck_Jones2_(cropped).jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/miyazaki.jpg" alt="Портрет Хаяо Миядзаки">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Хаяо Миядзаки</h3>
+                            <p class="artist-card__years">род. 1941</p>
+                            <p class="artist-card__text">Основатель Studio Ghibli. «Унесённые призраками» и «Мой сосед Тоторо» соединили рисованную выразительность с тёплыми, детализированными мирами.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:HayaoMiyazakiCCJuly09.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================= Минимализм ========================= -->
+            <section class="artist-style" id="minimalism">
+                <div class="artist-style__head">
+                    <h2>Минимализм</h2>
+                    <p>Ничего лишнего</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/agnesMartin.jpg" alt="Портрет Агнес Мартин">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Агнес Мартин</h3>
+                            <p class="artist-card__years">1912 — 2004</p>
+                            <p class="artist-card__text">Мастер почти беспредметных полотен: светлые сетки и тонкие линии, в которых важны ритм, тишина и едва заметные оттенки.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Agnes-Martin.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/leWitt.jpg" alt="Портрет Сола Левитта">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Сол Левитт</h3>
+                            <p class="artist-card__years">1928 — 2007</p>
+                            <p class="artist-card__text">Мастер модульных скульптур и стенных рисунков: простые решётки и правила, превращающие идею в видимую структуру.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Sol_LeWitt_and_his_creation_(News_and_Record,_1966)_(cropped).jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ========================= Барокко ========================= -->
+            <section class="artist-style" id="baroque">
+                <div class="artist-style__head">
+                    <h2>Барокко</h2>
+                    <p>Движение, свет и драма</p>
+                </div>
+                <div class="artist-grid">
+                    <article class="artist-card">
+                        <img src="artists/rembrandt.jpg" alt="Портрет Рембрандта">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Рембрандт</h3>
+                            <p class="artist-card__years">1606 — 1669</p>
+                            <p class="artist-card__text">«Ночной дозор» и автопортреты: глубокая светотень, психологическая правда и свободная манера письма.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                    <article class="artist-card">
+                        <img src="artists/rubens.jpg" alt="Портрет Питера Пауля Рубенса">
+                        <div class="artist-card__body">
+                            <h3 class="artist-card__name">Питер Пауль Рубенс</h3>
+                            <p class="artist-card__years">1577 — 1640</p>
+                            <p class="artist-card__text">Энергичные композиции, насыщенный цвет и телесность: «Похищение дочерей Левкиппа» — образец барочной динамики.</p>
+                            <a class="artist-card__source" href="https://commons.wikimedia.org/wiki/File:Peter_Paul_Rubens_-_Self-portrait_-_RH.S.180_-_Rubenshuis_(after_restoration).jpg" target="_blank" rel="noopener">Портрет: Wikimedia Commons</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <!-- Общий подвал с контактами и копирайтом. -->
+        <footer class="site-footer">
+            <div class="footer__col">
+                <h4>U.I.A</h4>
+                <p>Галерея независимых художников. Покупка и продажа произведений искусства.</p>
+            </div>
+            <div class="footer__col">
+                <h4>Контакты</h4>
+                <p>Email: example@mail.com</p>
+                <p>Тел: +7 (000) 000-00-00</p>
+                <p>Адрес: г. Город, ул. Улица, д. 0</p>
+            </div>
+            <div class="footer__col">
+                <h4>Соцсети</h4>
+                <a href="#">VK</a>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+            <div class="footer__bottom">
+                © 2026 U.I.A. Все права защищены.
+            </div>
+        </footer>
+
+        <!-- auth.js обновляет ссылку «Вход» на имя вошедшего пользователя. -->
+        <script src="auth.js" defer></script>
+    </body>
+</html>

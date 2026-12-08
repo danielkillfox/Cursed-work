@@ -969,3 +969,225 @@ h1{
         transition: none;
     }
 }
+
+/* =========================
+   РђРєС‚РёРІРЅР°СЏ СЃС‚СЂР°РЅРёС†Р° РІ РјРµРЅСЋ
+   ========================= */
+
+/* aria-current СЃС‚Р°РІРёС‚ СЃР°РјР° СЃС‚СЂР°РЅРёС†Р°: С‚Р°Рє РІРёРґРЅРѕ, РіРґРµ РїРѕР»СЊР·РѕРІР°С‚РµР»СЊ СЃРµР№С‡Р°СЃ. */
+.Navigation a[aria-current="page"]{
+    color: var(--cl-burgundy);
+}
+
+.Navigation a[aria-current="page"]::after{
+    transform: scaleX(1);
+}
+
+/* =========================
+   РҐСѓРґРѕР¶РЅРёРєРё (artists.html)
+   ========================= */
+
+.page-intro{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(44px, 7vw, 84px) 24px 0;
+    text-align: center;
+}
+
+.page-intro h2{
+    margin: 14px 0 0;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.page-intro h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 22px auto 0;
+    background: var(--cl-gold);
+}
+
+.page-intro > p:last-child{
+    max-width: 680px;
+    margin: 20px auto 0;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--cl-muted);
+}
+
+/* РџРµСЂРµС…РѕРґС‹ Рє СЂР°Р·РґРµР»Р°Рј вЂ” РјР°Р»РµРЅСЊРєРёРµ В«Р±РёСЂРєРёВ» РІ С†РІРµС‚Р°С… С‚РµРјС‹. */
+.style-jump{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 10px;
+    max-width: 1180px;
+    margin: 30px auto 0;
+    padding: 0 24px;
+}
+
+.style-jump a{
+    padding: 8px 14px;
+    font-family: var(--cl-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cl-ink);
+    background: var(--cl-paper);
+    border: 1px solid var(--cl-line);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.style-jump a:hover{
+    background: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+    color: #f7f1e4;
+}
+
+/* scroll-margin РЅРµ РґР°С‘С‚ СЏРєРѕСЂСЋ РїСЂРёР¶Р°С‚СЊ Р·Р°РіРѕР»РѕРІРѕРє СЂР°Р·РґРµР»Р° Рє СЃР°РјРѕРјСѓ РІРµСЂС…Сѓ. */
+.artist-style{
+    max-width: 1180px;
+    margin: 56px auto 0;
+    padding: 0 24px;
+    scroll-margin-top: 24px;
+}
+
+.artist-style__head{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--cl-line);
+}
+
+.artist-style__head h2{
+    margin: 0;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.artist-style__head h2::after{
+    content: "";
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 14px 0 0;
+    background: var(--cl-gold);
+}
+
+.artist-style__head p{
+    margin: 0;
+    font-style: italic;
+    color: var(--cl-muted);
+}
+
+.artist-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.artist-card{
+    overflow: hidden;
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 22px 45px -34px var(--cl-shadow);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.artist-card:hover{
+    transform: translateY(-5px);
+    border-color: var(--cl-gold-soft);
+    box-shadow: 0 30px 50px -32px var(--cl-shadow);
+}
+
+.artist-card img{
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center top;
+    border-bottom: 1px solid var(--cl-line);
+    filter: saturate(.92);
+}
+
+.artist-card__body{
+    padding: 18px;
+}
+
+.artist-card__name{
+    margin: 0;
+    font-family: var(--cl-display);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.artist-card__years{
+    margin: 2px 0 10px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--cl-gold);
+}
+
+.artist-card__text{
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--cl-muted);
+}
+
+.artist-card__source{
+    display: inline-block;
+    margin-top: 12px;
+    padding-bottom: 1px;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cl-gold);
+    border-bottom: 1px solid rgba(169, 134, 63, .4);
+}
+
+.artist-card__source:hover{
+    color: var(--cl-burgundy);
+    border-color: var(--cl-burgundy);
+}
+
+/* =========================
+   Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅР°СЏ Р°РґР°РїС‚РёРІРЅРѕСЃС‚СЊ РґР»СЏ С…СѓРґРѕР¶РЅРёРєРѕРІ
+   ========================= */
+
+@media (max-width: 760px){
+    .artist-card img{
+        height: 240px;
+    }
+}
+
+@media (max-width: 480px){
+    .style-jump,
+    .artist-style{
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .artist-card img{
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .style-jump a,
+    .artist-card{
+        transition: none;
+    }
+}
